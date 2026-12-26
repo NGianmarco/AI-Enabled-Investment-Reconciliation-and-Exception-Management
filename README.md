@@ -8,6 +8,21 @@ Rather than requiring an analyst to manually review an entire population of tran
 
 A Power BI reporting layer provides visibility into the resulting exception population and helps support prioritization, root-cause analysis, and operational oversight.
 
+## Enhanced Operations Dashboard (Excel)
+
+[Download the Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx)
+
+![Investment Reconciliation Operations Dashboard](Operations_Dashboard.png)
+
+This enhanced visual layer translates the existing synthetic reconciliation snapshot into an actionable operations dashboard. It compares 1,010 reconciliation records, identifies 70 exceptions, and reports the 93.1% match rate as of August 15, 2026.
+
+- **Control metrics:** records compared, match rate, open breaks, aged breaks, and unassigned exceptions.
+- **Exception analysis:** outcome distribution, exception categories, daily intake by priority, aging, and asset-class/priority mix.
+- **Financial impact:** gross absolute cash variance by currency (USD, EUR, and GBP are not combined or converted into a single amount).
+- **Exception work queue:** follow-up list ranked by severity and age using the existing synthetic exception records.
+
+The workbook contains the Dashboard, Exception Queue, Results, and Metrics worksheets. Update owner and status fields in the queue to recalculate the open-workload measures and follow-up list. For a new data snapshot, refresh the two source tabs and extend the Metrics formula ranges. The dashboard is a formula-driven reporting companion to the original [reconciliation workbook](Investment_Reconciliation_Workflow.xlsx) and [Power BI report](Investment%20Reconciliation%20Dashboard.pbix), which remain unchanged. No employer or client data is included.
+
 ## Business Problem
 
 Investment operations teams routinely reconcile internal books and records against external custodians and other data providers.
