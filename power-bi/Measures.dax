@@ -1,0 +1,50 @@
+// Create each definition individually in Power BI Desktop.
+// Names below assume the two imported CSV tables and shared dimensions described in README.md.
+
+Records Compared = COUNTROWS('Reconciliation Results')
+
+Matched Records =
+CALCULATE(
+    [Records Compared],
+    'Reconciliation Results'[exception_category] = "Matched"
+)
+
+Match Rate = DIVIDE([Matched Records], [Records Compared])
+
+Comparison Exceptions = [Records Compared] - [Matched Records]
+
+Queue Records = COUNTROWS('Exception Queue')
+
+Open Exceptions =
+CALCULATE([Queue Records], 'Exception Queue'[Status] <> "Resolved")
+
+Aged Over 3 Days =
+CALCULATE([Open Exceptions], 'Exception Queue'[Age (Days)] > 3)
+
+High Priority Open =
+CALCULATE(
+    [Open Exceptions],
+    'Exception Queue'[Priority] IN { "P1", "P2" }
+)
+
+Unassigned Open =
+CALCULATE(
+    [Open Exceptions],
+    FILTER('Exception Queue', LEN(TRIM(COALESCE('Exception Queue'[Owner], ""))) = 0)
+)
+
+Gross Cash Variance (Single Currency) =
+IF(
+    HASONEVALUE('Currency'[Currency]),
+    CALCULATE(
+        SUMX('Exception Queue', ABS('Exception Queue'[Cash Variance])),
+        'Exception Queue'[Status] <> "Resolved"
+    ),
+    BLANK()
+)
+
+Avg Open Age =
+CALCULATE(
+    AVERAGE('Exception Queue'[Age (Days)]),
+    'Exception Queue'[Status] <> "Resolved"
+)

@@ -1,0 +1,10 @@
+{
+  "name": "Investment Operations Control",
+  "dataColors": ["#008D79", "#3975AA", "#C64B55", "#D39A3C", "#7395B5", "#163C63", "#60768B", "#98B5CC"],
+  "background": "#F3F6FA",
+  "foreground": "#142D44",
+  "tableAccent": "#3975AA",
+  "good": "#008D79",
+  "neutral": "#D39A3C",
+  "bad": "#C64B55"
+}

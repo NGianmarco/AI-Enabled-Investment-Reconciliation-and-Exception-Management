@@ -1,212 +1,117 @@
 # Investment Reconciliation & Exception Management
 
-## Overview
+**An AI-enabled investment operations case study | Gianmarco Napolitano**
 
-This project begins with two independent transaction populations: internally sourced investment accounting records and an external custodian data feed. The raw datasets are standardized and mapped to a common reconciliation structure so corresponding transaction attributes can be compared consistently. The reconciliation process then identifies differences, calculates variances, classifies exceptions, and converts those exceptions into an operational work queue.
+A transaction-level reconciliation and exception-management framework designed from an investment operations perspective: compare independent custodial and internal accounting populations, isolate actionable discrepancies, prioritize investigations, and give management a clear view of control quality.
 
-Rather than requiring an analyst to manually review an entire population of transactions, the workflow separates successfully reconciled records from exceptions so operational attention can be focused on items requiring investigation.
+![Investment reconciliation control overview](docs/assets/control-summary.png)
 
-A Power BI reporting layer provides visibility into the resulting exception population and helps support prioritization, root-cause analysis, and operational oversight.
+## Executive summary
 
-## Enhanced Operations Dashboard (Excel)
+| Comparison population | Match rate | Open exceptions | Aged over 3 days |
+| :---: | :---: | :---: | :---: |
+| **1,010** records | **93.1%** (940 matched) | **70** (3 high priority) | **30** |
 
-[Download the Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx)
+*Source: original synthetic workflow snapshot, August 15, 2026. These are demonstration results, not production impact or client data.*
 
-![Investment Reconciliation Operations Dashboard](Operations_Dashboard.png)
+**Explore the project:** [Interactive browser dashboard](docs/index.html) · [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) · [Original reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) · [SQL reconciliation and validation](#independent-sql-reconciliation)
 
-This enhanced visual layer translates the existing synthetic reconciliation snapshot into an actionable operations dashboard. It compares 1,010 reconciliation records, identifies 70 exceptions, and reports the 93.1% match rate as of August 15, 2026.
+> To use the interactive browser dashboard, open its file on GitHub, download the raw HTML file, and open it in a browser. It is self-contained and requires no backend, account or external libraries. The repository is also prepared for GitHub Pages deployment using the `docs/` directory.
 
-- **Control metrics:** records compared, match rate, open breaks, aged breaks, and unassigned exceptions.
-- **Exception analysis:** outcome distribution, exception categories, daily intake by priority, aging, and asset-class/priority mix.
-- **Financial impact:** gross absolute cash variance by currency (USD, EUR, and GBP are not combined or converted into a single amount).
-- **Exception work queue:** follow-up list ranked by severity and age using the existing synthetic exception records.
+## 01 · From source records to an operational control
 
-The workbook contains the Dashboard, Exception Queue, Results, and Metrics worksheets. Update owner and status fields in the queue to recalculate the open-workload measures and follow-up list. For a new data snapshot, refresh the two source tabs and extend the Metrics formula ranges. The dashboard is a formula-driven reporting companion to the original [reconciliation workbook](Investment_Reconciliation_Workflow.xlsx) and [Power BI report](Investment%20Reconciliation%20Dashboard.pbix), which remain unchanged. No employer or client data is included.
+| Layer | Purpose | Output |
+| --- | --- | --- |
+| **Data ingestion** | Establish independent internal and custodian source populations | 1,000 internal rows; 1,005 custodian rows |
+| **Comparison** | Align the transaction ID grain and compare accounting attributes without dropping single-sided records | 1,010 distinct comparison records |
+| **Exception detection** | Retain duplicates, timing, transaction mapping, face/quantity and cash discrepancies | 70 classified exceptions |
+| **Investigation workflow** | Organize by account, security, category, age, priority and ownership | Prioritized exception work queue |
+| **Reporting & assurance** | Monitor match rate, operational workload, native-currency variance and the underlying control population | Excel dashboard, interactive report, SQL validation |
 
-## Business Problem
+The operating principle is simple: **automate the comparison; focus the analyst on investigating the exception.**
 
-Investment operations teams routinely reconcile internal books and records against external custodians and other data providers.
+## 02 · Reporting & investigation
 
-Traditional workflows can require analysts to review large populations of data even when the majority of records reconcile successfully. The operational challenge is therefore not simply comparing two datasets, but efficiently identifying the records that require human investigation.
+The reporting experience now includes a self-contained interactive control dashboard and a working Excel workbook built from the original synthetic results.
 
-This project was designed around a simple principle:
+- **Control overview:** scope the reconciliation by asset class and currency; monitor outcomes, daily exception intake, aging, severity and gross cash variance.
+- **Exception workbench:** search or filter the 70 breaks, open a specific exception to compare field-level internal and custodian attributes, and export filtered records.
+- **Data and controls:** review the data lineage, control-calculation definitions and snapshot integrity checks.
 
-**Automate the comparison. Focus the analyst on the exception.**
+[Open / download the interactive report](docs/index.html) · [Download the Excel operations workbook](Investment_Reconciliation_Operations_Dashboard.xlsx)
 
-## Workflow
+<details>
+<summary><strong>View the Excel dashboard</strong></summary>
 
-Internal Accounting Data  
+![Excel operations dashboard](Operations_Dashboard.png)
 
-↓  
+The Excel companion includes the exception queue, full comparison results, reporting measures and a prioritized work list. Owner and status edits recalculate open-workload controls; the source snapshot remains unchanged. For a new snapshot, refresh the input sheets and extend the formula ranges.
 
-External Custodian Data  
+</details>
 
-↓  
+## 03 · Independent SQL reconciliation
 
-**Reconciliation / Matching Logic**  
+The original data is retained, and a reproducible SQLite implementation now independently validates the supplied Excel output.
 
-↓  
+```text
+Internal books ───────┐
+                       ├─ Union of transaction IDs → source-count guard → field comparison
+Custodian records ────┘                                      │
+                                                              ├─ Matched records
+                                                              └─ Classified exceptions → work queue
+```
 
-Matched Records → No Further Investigation  
+- Preserves duplicate source counts and one-sided records instead of relying on an inner join.
+- Compares signed quantity/face and cash variances; cash calculations use integer cents.
+- Separates income differences from other cash discrepancies.
+- Reconciles primary classifications, comparison variances, queue severity, historical aging and currency-specific control measures to the supplied snapshot.
 
-↓  
+Run the independent validation with Python 3 (standard library only):
 
-Unmatched Records → **Exception Population**  
+```bash
+python scripts/validate_snapshot.py
+```
 
-↓  
+**Validation result:** all 11 snapshot controls passed, including SQL classification and variance parity across all 1,010 comparison records.
 
-**Exception Classification & Prioritization**  
+| Control | Verified result |
+| --- | --- |
+| Source coverage | 1,000 internal rows + 1,005 custodian rows → 1,010 distinct IDs |
+| Comparison completeness | 940 matched + 70 breaks = 1,010 |
+| Exception queue coverage | One queue record per unmatched comparison |
+| Cash variance by currency | USD 1,627,346.14 · EUR 6,250.82 · GBP 74,916.84 |
+| Open workload | 70 open · 30 aged over 3 days · 70 unassigned · 3 P1/P2 |
 
-↓  
+The cash numbers above are **gross absolute differences in each native currency**, not a combined financial exposure or confirmed loss. Severity and workflow state come from the original source snapshot.
 
-Analyst Investigation  
+[SQL comparison logic](sql/reconcile.sql) · [Control validation script](scripts/validate_snapshot.py) · [Control and data contract](docs/CONTROL_FRAMEWORK.md)
 
-↓  
+## 04 · Batch monitoring & operational support
 
-**Power BI Reporting & Operational Oversight**
+The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQL validation could become a repeatable batch control: retrieve a versioned snapshot, run the validations, preserve the log, and fail the job if a control check fails. The same validation runs locally without Jenkins. This is a reference configuration, not a deployed Jenkins instance or an automated remediation tool.
 
-## Exception Management
+## 05 · Project files
 
-The workflow is designed to identify and organize reconciliation discrepancies such as:
+| Artifact | Purpose |
+| --- | --- |
+| [Internal books](internal_books.csv) / [Custodian records](custodian_records.csv) | Original synthetic source populations |
+| [Reconciliation results](data/reconciliation_results.csv) | Normalized snapshot extract: comparison attributes and reason |
+| [Exception queue](data/exception_queue.csv) | Operational snapshot extract: recorded severity, owner, status and aging |
+| [Reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) | Original accounting and reconciliation demonstration |
+| [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) | Formula-based operational oversight and exception follow-up |
+| [Interactive report](docs/index.html) | Read-only, offline-capable investigation and control dashboard |
+| [Power BI modernization kit](power-bi/README.md) | Reporting theme, DAX measures, data model and native report rebuild guide |
+| [Jenkins batch-control template](Jenkinsfile) | Optional scheduler-ready validation with retained logs and failure status |
+| [Legacy Power BI report](Investment%20Reconciliation%20Dashboard.pbix) | Original Power BI file, retained for reference |
 
-- Cash differences
+The Power BI modernization kit defines how to implement the revised reporting layer with shared dimensions and currency-aware measures. The original PBIX is preserved, not represented as the revised report. Old photographic screenshots are preserved in the [legacy screenshot archive](archive/legacy-screenshots) and are no longer used as portfolio visuals.
 
-- Position differences
+## About the project
 
-- Income discrepancies
+This independent case study is based on synthetic data and professional investment operations experience. It demonstrates business-domain understanding, transaction reconciliation, exception management, ETL-style data alignment, SQL control logic, and operational reporting. AI-assisted development supports the implementation; the process and controls are grounded in investment accounting.
 
-- Missing transactions
+It is not a production accounting, trading, performance-return or fee-billing engine. No employer or client data is included.
 
-- Timing differences
-
-- Quantity differences
-
-- Amount differences
-
-- Internal-only records
-
-- Custodian-only records
-
-Exceptions can then be categorized and analyzed rather than requiring analysts to manually review the full transaction population.
-
-## Reconciliation Workflow: Source Data to Exception Management
-
-This project begins with two independent transaction populations: internally maintained investment accounting records and custodian records. The reconciliation process compares these datasets at the transaction level, identifies differences, calculates variances, classifies exceptions, and converts those exceptions into an operational work queue.
-
-### 1. Internal Books
-
-The internal dataset represents the transaction records maintained within the investment accounting environment. Each record contains the attributes required for reconciliation, including transaction ID, account, CUSIP, security, asset type, transaction type, currency, pay date, quantity/face value, and cash amount.
-
-![Internal Books](IMG_4913.jpeg)
-
-The complete source dataset is also available in [`internal_books.csv`](internal_books.csv).
-
-### 2. Custodian Records
-
-The custodian dataset represents the external transaction feed used as the independent source for reconciliation. Because custodian and internally sourced data may use different field structures, naming conventions, and transaction representations, the two raw datasets were standardized and mapped to a common set of reconciliation attributes. This alignment allows corresponding fields—such as account, CUSIP, transaction type, currency, pay date, quantity/face value, and cash amount—to be compared consistently at the transaction level.
-
-![Custodian Records](IMG_4912.jpeg)
-
-The complete source dataset is also available in [`custodian_records.csv`](custodian_records.csv).
-
-### 3. Reconciliation & Exception Output
-
-The reconciliation process compares the internal and custodian populations and produces a unified transaction-level result. Rather than requiring an analyst to manually compare the two source files, the workflow surfaces the relevant differences and organizes them for investigation.
-
-The following three screenshots show the reconciliation output from left to right across the Excel work queue.
-
-#### Transaction Identification & Security Details
-
-![Reconciliation Output - Transaction Identification](IMG_4806.jpg)
-
-The first section preserves the identifying attributes needed to investigate each exception, including exception ID, transaction ID, account, CUSIP, security, asset type, currency, and the internal and custodian transaction types.
-
-#### Internal vs. Custodian Comparison & Exception Classification
-
-![Reconciliation Output - Comparison and Classification](IMG_4807.jpg)
-
-The second section places internal and custodian values side by side, calculates quantity/face and cash variances, and assigns an exception category and priority. This converts raw reconciliation differences into identifiable break types that can be investigated systematically.
-
-#### Exception Management & Resolution Tracking
-
-![Reconciliation Output - Exception Management](IMG_4805.jpg)
-
-The final section converts identified breaks into an operational exception-management workflow. Each exception includes its category, priority, detected date, age, owner, status, resolution reason, last update, and supporting comments.
-
-Together, these views demonstrate the full operational progression:
-
-**Internal Books → Custodian Records → Transaction Matching → Variance Detection → Exception Classification → Prioritization → Investigation & Resolution**
-
-The resulting exception population then feeds the reporting layer below, where Power BI provides management-level visibility into reconciliation performance, outstanding exceptions, aging, financial exposure, and exception trends.
-
----
-
-## Power BI Reporting Layer
-![Power BI Reconciliation Dashboard](IMG_4553.png)
-The Power BI layer provides a consolidated view of reconciliation results and exception activity.
-
-The reporting layer is designed to help users:
-
-- Monitor total reconciliation exceptions
-
-- Analyze exceptions by category
-
-- Identify recurring break types
-
-- Prioritize unresolved items
-
-- Evaluate exception trends
-
-- Support operational and management oversight
-
-## Business Value
-
-An exception-based approach can improve reconciliation operations by:
-
-- Reducing unnecessary manual review
-
-- Directing analyst attention toward genuine discrepancies
-
-- Creating consistent exception classifications
-
-- Improving visibility into reconciliation risk
-
-- Supporting root-cause analysis
-
-- Identifying recurring operational issues
-
-- Providing management with actionable reconciliation metrics
-
-- Creating a scalable framework for additional automation
-
-## Tools & Technologies
-
-- Microsoft Excel
-
-- Power Query
-
-- Power BI
-
-- Reconciliation and matching logic
-
-- Data transformation
-
-- Exception classification
-
-- Operational reporting
-
-## Project Context
-
-This is an independent portfolio project built with synthetic/sample data to demonstrate investment reconciliation, exception-management, data-analysis, and process-improvement concepts.
-
-The design is informed by professional experience working with investment operations, reconciliation, custodian data, exception investigation, and process improvement.
-
-No proprietary employer or client data is used in this project.
-
-## About Me
-
-**Gianmarco Napolitano**
-
-Investment operations professional with 5+ years of experience across investment reconciliation, exception management, investment income, fixed income operations, corporate actions, custodian data, and operational process improvement.
+**Gianmarco Napolitano** — Investment operations · Data quality · Reconciliation & controls · Process automation
 
 [LinkedIn](https://www.linkedin.com/in/gianmarco-napolitano-9470363b5)
