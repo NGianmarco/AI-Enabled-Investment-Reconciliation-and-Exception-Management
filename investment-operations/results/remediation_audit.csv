@@ -1,0 +1,2 @@
+change_id,event_id,account,old_mapping,new_mapping,evidence,approved_by
+CHANGE-001,EVT-7002,DEMO-402,Interest,Principal Paydown,"Verified synthetic source event, matching entitlement and effective date",DEMO-REVIEWER

@@ -1,0 +1,46 @@
+{
+  "snapshot_date": "2026-08-15",
+  "currency": "USD",
+  "fixed_income": {
+    "coupon": {"account":"DEMO-101","face":"1000000","annual_coupon_rate":"0.045","payments_per_year":2,"accrual_days":180,"day_count_basis":360,"custodian_cash":"21500"},
+    "mbs": {"account":"DEMO-102","original_face":"1000000","begin_factor":"0.97","end_factor":"0.96","custodian_principal":"9000"},
+    "discount": {"account":"DEMO-103","face":"1000000","begin_book_value":"980000","annual_coupon_rate":"0.04","payments_per_year":2,"periodic_effective_yield":"0.023","system_book_adjustment":"2400"},
+    "premium": {"account":"DEMO-104","face":"1000000","begin_book_value":"1020000","annual_coupon_rate":"0.04","payments_per_year":2,"periodic_effective_yield":"0.018","system_book_adjustment":"-1640"},
+    "maturity": {"account":"DEMO-105","face":"500000","pre_final_book_value":"498500","final_accretion":"1500","custodian_principal":"500000","system_position_after":"500000"}
+  },
+  "billing": {
+    "schedules": {
+      "BLENDED": [{"upper":"1000000","annual_rate":"0.01"},{"upper":null,"annual_rate":"0.0075"}],
+      "FLAT": [{"upper":null,"annual_rate":"0.008"}]
+    },
+    "fee_cases": [
+      {"id":"FEE-01","account":"DEMO-201","billing":"quarterly arrears","valuation_basis":"period-end","billable_assets":"1500000","schedule":"BLENDED","periods_per_year":4,"charged":"3750.00"},
+      {"id":"FEE-02","account":"DEMO-202","billing":"monthly advance","valuation_basis":"period-start","billable_assets":"1500000","schedule":"BLENDED","periods_per_year":12,"charged":"1145.83"},
+      {"id":"FEE-03","account":"DEMO-203","billing":"quarterly advance","valuation_basis":"period-start","billable_assets":"1250000","schedule":"FLAT","periods_per_year":4,"charged":"2968.75","change_note":"Old tiered schedule removed before billing period; replacement flat schedule effective 2026-07-01."},
+      {"id":"FEE-04","account":"DEMO-204","billing":"monthly arrears","valuation_basis":"period-end","billable_assets":"800000","schedule":"BLENDED","periods_per_year":12,"charged":"666.67"}
+    ]
+  },
+  "performance": {
+    "time_weighted": {"account":"DEMO-301","open_market_value":"1000000","value_before_external_flow":"1020000","external_contribution":"100000","close_market_value":"1131200","reported_return":"0.1312","tolerance_bp":"1"},
+    "sleeves": {
+      "account":"DEMO-302",
+      "sleeves":[
+        {"name":"Equity","opening":"600000","before_transfer":"612000","transfer":"-50000","closing":"567620"},
+        {"name":"Fixed Income","opening":"400000","before_transfer":"404000","transfer":"50000","closing":"458540"}
+      ],
+      "account_reported_close":"1026160",
+      "account_reported_external_flow":"50000"
+    },
+    "pricing": {"account":"DEMO-303","quantity":"1000","previous_price":"100","current_price":null,"reported_current_value":"0","currency":"USD"}
+  },
+  "data_quality": {
+    "feed_expected_count":4,
+    "feed":[
+      {"source_id":"EVT-7001","account":"DEMO-401","source_code":"INT","mapped_type":"Interest","price":"100"},
+      {"source_id":"EVT-7002","account":"DEMO-402","source_code":"PRIN_PAYDOWN","mapped_type":"Interest","price":"99"},
+      {"source_id":"EVT-7002","account":"DEMO-402","source_code":"PRIN_PAYDOWN","mapped_type":"Interest","price":"99"},
+      {"source_id":"EVT-7003","account":"DEMO-403","source_code":"BUY","mapped_type":"Purchase","price":null}
+    ],
+    "approved_mapping":{"INT":"Interest","PRIN_PAYDOWN":"Principal Paydown","BUY":"Purchase"}
+  }
+}

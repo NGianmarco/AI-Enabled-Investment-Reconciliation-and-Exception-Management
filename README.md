@@ -4,6 +4,8 @@
 
 A transaction-level reconciliation and exception-management framework designed from an investment operations perspective: compare independent custodial and internal accounting populations, isolate actionable discrepancies, prioritize investigations, and give management a clear view of control quality.
 
+The project is grounded in hands-on investment operations: processing investment events, reconciling custodial activity, validating security reference data, investigating accounting discrepancies, and translating those responsibilities into repeatable technical controls.
+
 ![Investment reconciliation control overview](docs/assets/control-summary.png)
 
 ## Executive summary
@@ -14,9 +16,29 @@ A transaction-level reconciliation and exception-management framework designed f
 
 *Source: original synthetic workflow snapshot, August 15, 2026. These are demonstration results, not production impact or client data.*
 
-**Explore the project:** [Interactive browser dashboard](docs/index.html) · [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) · [Original reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) · [SQL reconciliation and validation](#independent-sql-reconciliation)
+**Explore the project:** [Interactive browser dashboard](docs/index.html) · [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) · [Original reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) · [SQL reconciliation and validation](sql/reconcile.sql) · [Accounting casebook](investment-operations/README.md)
 
 > To use the interactive browser dashboard, open its file on GitHub, download the raw HTML file, and open it in a browser. It is self-contained and requires no backend, account or external libraries. The repository is also prepared for GitHub Pages deployment using the `docs/` directory.
+
+## Investment operations & portfolio accounting lab
+
+**The analyst’s role goes beyond building reports.** This companion lab connects event entitlement, accounting calculations, posting and reconciliation to preventive controls, independent validation and controlled remediation. Each case explains what to investigate, how to process the event, and how to verify the result.
+
+![Portfolio accounting and operational control cases](docs/assets/accounting-control-lab.png)
+
+| Business knowledge | Demonstrated control |
+| --- | --- |
+| Fixed-income interest, principal, amortization and accretion | Independent coupon, factor, carrying-value and maturity calculations |
+| Advisory fee setup and billing | Blended tiers, tier removal, advance/arrears, monthly/quarterly billing checks |
+| Portfolio performance data quality | Cash-flow-adjusted time-weighted return, sleeve transfer QA, missing-price approval gate |
+| Portfolio data operations | Batch completeness, duplicates, transaction mapping and price validation |
+| Client impact and remediation | SQL impact analysis, approval-scoped correction, audit trail and safe replay |
+
+The synthetic lab verifies **18 expected control outcomes**: 6 passes, 11 deliberately seeded exceptions, and 1 blocked calculation. A separate SQL remediation example verifies impact identification, a single approved correction, isolation of unrelated records, and idempotent replay.
+
+[Explore the accounting casebook](investment-operations/README.md) · [Control results](investment-operations/results/control_results.csv) · [Portfolio data operations capability map](investment-operations/capability-map.md)
+
+Performance and sleeve examples are independent learning demonstrations, not prior GIPS compliance or UMA implementation experience. The accounting lab uses synthetic data; the existing reconciliation source snapshot is unchanged.
 
 ## 01 · From source records to an operational control
 
@@ -88,7 +110,7 @@ The cash numbers above are **gross absolute differences in each native currency*
 
 ## 04 · Batch monitoring & operational support
 
-The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQL validation could become a repeatable batch control: retrieve a versioned snapshot, run the validations, preserve the log, and fail the job if a control check fails. The same validation runs locally without Jenkins. This is a reference configuration, not a deployed Jenkins instance or an automated remediation tool.
+The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQL validation could become a repeatable batch control: retrieve a versioned snapshot, run both snapshot and accounting/remediation validations, preserve the logs, and fail the job if a regression check fails. The same validation runs locally without Jenkins. This is a reference configuration, not a deployed Jenkins instance or an automated remediation tool.
 
 ## 05 · Project files
 
@@ -101,6 +123,7 @@ The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQ
 | [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) | Formula-based operational oversight and exception follow-up |
 | [Interactive report](docs/index.html) | Read-only, offline-capable investigation and control dashboard |
 | [Power BI modernization kit](power-bi/README.md) | Reporting theme, DAX measures, data model and native report rebuild guide |
+| [Investment operations casebook](investment-operations/README.md) | Reproducible accounting, billing, performance QA and remediation scenarios |
 | [Jenkins batch-control template](Jenkinsfile) | Optional scheduler-ready validation with retained logs and failure status |
 | [Legacy Power BI report](Investment%20Reconciliation%20Dashboard.pbix) | Original Power BI file, retained for reference |
 

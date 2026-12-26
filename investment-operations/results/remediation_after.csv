@@ -1,0 +1,5 @@
+event_id,account,mapped_type
+EVT-7002,DEMO-402,Principal Paydown
+EVT-7004,DEMO-405,Interest
+EVT-7005,DEMO-406,Interest
+EVT-7006,DEMO-407,Principal Paydown

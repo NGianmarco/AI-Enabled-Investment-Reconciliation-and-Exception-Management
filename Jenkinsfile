@@ -27,10 +27,23 @@ pipeline {
                 '''
             }
         }
+        stage('Validate accounting and remediation lab') {
+            steps {
+                sh '''
+                    mkdir -p artifacts
+                    result=0
+                    python3 investment-operations/run_controls.py > artifacts/accounting-control-validation.txt 2>&1 || result=$?
+                    cat artifacts/accounting-control-validation.txt
+                    python3 investment-operations/remediation_demo.py > artifacts/remediation-validation.txt 2>&1 || result=$?
+                    cat artifacts/remediation-validation.txt
+                    exit "$result"
+                '''
+            }
+        }
     }
     post {
         always {
-            archiveArtifacts artifacts: 'artifacts/control-validation.txt', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'artifacts/*-validation.txt', allowEmptyArchive: true
         }
     }
 }
