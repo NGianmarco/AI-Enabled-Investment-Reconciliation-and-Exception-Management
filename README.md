@@ -6,9 +6,36 @@ An integrated investment operations portfolio demonstrating business-domain expe
 
 The project is grounded in hands-on investment operations: processing investment events, reconciling custodial activity, validating security reference data, investigating accounting discrepancies, and translating those responsibilities into repeatable technical controls.
 
-[**Open the portfolio operations center**](docs/control-center.html) · [Control center casebook and reproducible evidence](control-center/README.md) · [Professional experience and interview walkthrough](control-center/professional-experience.md)
+## Launch the live analyst application
 
-![Investment operations executive control summary](docs/assets/control-center-overview.png)
+**[Open the analyst workbench](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#workbench)** · **[Matched & all records](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#matches)** · **[Management dashboard](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview)** · **[Portfolio operations center](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html)**
+
+The public web application opens directly in a browser — no download, GitHub account or source-code knowledge required. Start in the analyst queue and select an exception to inspect actual synthetic internal and custodian records, assign an owner, enter investigation notes, record evidence and save a simulated case decision. The original reconciliation snapshot remains unchanged.
+
+### Analyst workbench — 70 exceptions / 940 matched records
+
+[![Live analyst exception workbench](docs/assets/analyst-workbench.jpg)](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#workbench)
+
+[**Launch exception queue and work a break**](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#workbench) · [**Browse matched and all 1,010 records**](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#matches)
+
+### What the analyst sees when investigating an exception
+
+[![Live break investigation and source comparison](docs/assets/break-investigation.jpg)](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#workbench)
+
+Select any exception ID to drill down to internal and custodian transaction types, dates, face/quantity and amounts. Inspect every original source row, including duplicates; assign a simulated case owner, add investigation notes and evidence, save a revised case status, or export the audit record. Demo case actions are local to the browser; they do not update a live accounting system.
+
+### Executive reconciliation reporting and portfolio data operations
+
+| Reconciliation management dashboard | Income pre-balancing and portfolio controls |
+| --- | --- |
+| [![Live reconciliation dashboard](docs/assets/reconciliation-live-dashboard.jpg)](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview) | [![Live income pre-balancing dashboard](docs/assets/income-prebalance-live.jpg)](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html#prebalance) |
+| [Open dashboard](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview) | [Open income projection workbench](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html#prebalance) |
+
+[![Live portfolio operations center](docs/assets/portfolio-center-live.jpg)](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html)
+
+[**Launch portfolio operations center**](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html) · [Professional experience and interview walkthrough](control-center/professional-experience.md) · [Casebook and reproducible evidence](control-center/README.md)
+
+The screenshots above are real rendered views of the public application's synthetic-data demonstration, not static interface mockups.
 
 ## Portfolio operations control center
 
@@ -27,9 +54,9 @@ The integrated center includes eight connected views spanning the investment ope
 
 In the pre-balancing simulation, four approved reference-data updates resolved five of the original discrepancies. Nine of fifteen event keys now match; six remain exceptions or blocked, rather than being forced to reconcile. Source fixtures are preserved and replay produces no additional corrections.
 
-**[Explore the control center](docs/control-center.html)** · [Download/inspect the reproducible controls](control-center/README.md) · [SQL reporting pack](control-center/reporting_queries.sql)
+**[Explore the control center](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html)** · [Download/inspect the reproducible controls](control-center/README.md) · [SQL reporting pack](control-center/reporting_queries.sql)
 
-> The standalone HTML dashboards are self-contained. Open the file on GitHub, download the raw HTML and open it in a browser. The repository is prepared for GitHub Pages, but a live hosted deployment is not configured.
+> The live application is publicly hosted; the original standalone HTML files and calculation code remain available for reproducibility and technical review.
 
 All controls use synthetic data. The original reconciliation workflow and its 1,010-row population are separate from the new integrated demonstration.
 
@@ -50,9 +77,9 @@ All controls use synthetic data. The original reconciliation workflow and its 1,
 
 *Source: original synthetic workflow snapshot, August 15, 2026. These are demonstration results, not production impact or client data.*
 
-**Explore the project:** [Interactive browser dashboard](docs/index.html) · [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) · [Original reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) · [SQL reconciliation and validation](sql/reconcile.sql) · [Accounting casebook](investment-operations/README.md)
+**Explore the project:** [Interactive browser dashboard](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview) · [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) · [Original reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) · [SQL reconciliation and validation](sql/reconcile.sql) · [Accounting casebook](investment-operations/README.md)
 
-> To use the interactive browser dashboard, open its file on GitHub, download the raw HTML file, and open it in a browser. It is self-contained and requires no backend, account or external libraries. The repository is also prepared for GitHub Pages deployment using the `docs/` directory.
+> Open the live dashboard links to view the interactive application immediately. The source HTML is available separately for technical review and offline use.
 
 ## Investment operations & portfolio accounting lab
 
@@ -99,7 +126,7 @@ The reporting experience now includes a self-contained interactive control dashb
 - **Exception workbench:** search or filter the 70 breaks, open a specific exception to compare field-level internal and custodian attributes, and export filtered records.
 - **Data and controls:** review the data lineage, control-calculation definitions and snapshot integrity checks.
 
-[Open / download the interactive report](docs/index.html) · [Download the Excel operations workbook](Investment_Reconciliation_Operations_Dashboard.xlsx)
+[Open / download the interactive report](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview) · [Download the Excel operations workbook](Investment_Reconciliation_Operations_Dashboard.xlsx)
 
 <details>
 <summary><strong>View the Excel dashboard</strong></summary>
@@ -151,18 +178,32 @@ The cash numbers above are **gross absolute differences in each native currency*
 
 The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQL validation could become a repeatable batch control: retrieve a versioned snapshot, run snapshot, accounting/remediation and the integrated portfolio and reporting validations, preserve the logs, and fail the job if a regression check fails. The same validation runs locally without Jenkins. This is a reference configuration, not a deployed Jenkins instance or an automated remediation tool.
 
-## 05 · Project files
+## 05 · Interactive tools & project files
+
+**Start with the functional application.** Source files and code below are labeled separately for technical reviewers.
+
+| Analyst application | What you can do |
+| --- | --- |
+| [Launch exception workbench](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#workbench) | Search, prioritize, inspect, assign, document and update simulated breaks |
+| [Browse matched & all records](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#matches) | View matched transactions and underlying source records |
+| [Open reconciliation dashboard](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview) | View management-level KPIs, workloads and exception drivers |
+| [Launch income projection workbench](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html#prebalance) | Compare pre-balance and updated projections to custodian entitlements |
+| [Launch portfolio operations center](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html) | Security master, daily balance, fees, performance, onboarding, batch controls |
+
+### Supporting data, workbooks and source code
 
 | Artifact | Purpose |
 | --- | --- |
-| [Portfolio control center](docs/control-center.html) | Interactive, eight-view investment data operations and accounting workbench |
+| [Portfolio control center](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html) | Interactive, eight-view investment data operations and accounting workbench |
 | [Portfolio control center source](control-center/README.md) | Synthetic fixtures, tested controls, before/after records, and SQL reporting pack |
 | [Internal books](internal_books.csv) / [Custodian records](custodian_records.csv) | Original synthetic source populations |
 | [Reconciliation results](data/reconciliation_results.csv) | Normalized snapshot extract: comparison attributes and reason |
 | [Exception queue](data/exception_queue.csv) | Operational snapshot extract: recorded severity, owner, status and aging |
 | [Reconciliation workflow](Investment_Reconciliation_Workflow.xlsx) | Original accounting and reconciliation demonstration |
 | [Excel operations dashboard](Investment_Reconciliation_Operations_Dashboard.xlsx) | Formula-based operational oversight and exception follow-up |
-| [Interactive report](docs/index.html) | Read-only, offline-capable investigation and control dashboard |
+| [Standalone analyst HTML source](docs/analyst-workbench.html) | Generated offline application source; use the live link above for the running interface |
+| [Analyst workbench builder](scripts/build_analyst_workbench.py) | Generates interactive synthetic source reconciliation from existing CSV records |
+| [Original dashboard HTML source](docs/index.html) | Preserved standalone original reconciliation report |
 | [Power BI modernization kit](power-bi/README.md) | Reporting theme, DAX measures, data model and native report rebuild guide |
 | [Investment operations casebook](investment-operations/README.md) | Reproducible accounting, billing, performance QA and remediation scenarios |
 | [Jenkins batch-control template](Jenkinsfile) | Optional scheduler-ready validation with retained logs and failure status |

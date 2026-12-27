@@ -2,7 +2,7 @@
 
 **Gianmarco Napolitano · Investment operations, portfolio accounting, data quality and process automation**
 
-[Interactive operations center](../docs/control-center.html) · [Original reconciliation dashboard](../docs/index.html) · [Accounting casebook](../investment-operations/README.md)
+[Interactive operations center](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html) · [Original reconciliation dashboard](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/#overview) · [Accounting casebook](../investment-operations/README.md)
 
 ![Executive control center summary](../docs/assets/control-center-overview.png)
 
@@ -78,7 +78,7 @@ From the repository root (Python 3 standard library; Node optional):
     python control-center/build_dashboard.py
     node control-center/test_dashboard.js
 
-The [standalone HTML dashboard](../docs/control-center.html) embeds verified data; download the raw file and open in a browser, or deploy the docs/ directory with GitHub Pages. No external JS, model, credentials or backend needed. The Node test uses a minimal DOM stub to validate rendering logic, filtering and selection; it is not a browser rendering test. Optionally regenerate the static visual with matplotlib using python control-center/render_summary.py.
+The [live portfolio control center](https://gianmarco-investment-operations.closedwarbler256.chatgpt.site/portfolio.html) is publicly hosted and opens directly in a browser. The [standalone source HTML](../docs/control-center.html) embeds verified data for offline reproduction. No external JS, model, credentials or backend needed. The Node test uses a minimal DOM stub to validate rendering logic, filtering and selection; it is not a browser rendering test. Optionally regenerate the static visual with matplotlib using python control-center/render_summary.py.
 
 ### Batch monitoring and Redash-ready reporting
 
