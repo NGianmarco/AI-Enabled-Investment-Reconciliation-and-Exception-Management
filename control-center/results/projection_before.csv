@@ -1,0 +1,16 @@
+event,account,security,description,kind,pay_date,custodian_pay_date,projected,custodian,variance,notice_count,external_id,source_code,status,reason,formula
+EV-001,PORT-101,SEC-T01,Synthetic Treasury 2028,Coupon,2026-08-17,2026-08-17,20000.00,22500.00,2500.00,1,EXT-T,INT,EXCEPTION,Projected cash variance,"1,000,000 × 4.00% ÷ 2"
+EV-002,PORT-102,SEC-T01,Synthetic Treasury 2028,Coupon,2026-08-17,2026-08-17,5000.00,5625.00,625.00,1,EXT-T,INT,EXCEPTION,Projected cash variance,"250,000 × 4.00% ÷ 2"
+EV-003,PORT-103,SEC-C01,Synthetic corporate bond 2031,Coupon,2026-08-18,2026-08-18,15000.00,14900.00,-100.00,1,EXT-C,INT,EXCEPTION,Projected cash variance,"500,000 × 6.00% ÷ 2"
+EV-004,PORT-101,SEC-M01,Synthetic agency MBS pool,Principal paydown,2026-08-20,2026-08-20,5000.00,10000.00,5000.00,1,EXT-M,P&I-PRIN,EXCEPTION,Projected cash variance,"1,000,000 × (0.970000 − 0.965000)"
+EV-005,PORT-101,SEC-M01,Synthetic agency MBS pool,MBS interest,2026-08-20,2026-08-20,3880.00,3880.00,0.00,1,EXT-M,P&I-INT,MATCHED,Matched entitlement,"1,000,000 × 0.970000 × 4.80% ÷ 12"
+EV-006,PORT-104,SEC-D01,Synthetic equity distribution,Dividend,2026-08-19,2026-08-19,4000.00,4500.00,500.00,1,EXT-D,DIV,EXCEPTION,Projected cash variance,"10,000 shares × $0.40"
+EV-007,PORT-105,SEC-R01,Synthetic Treasury maturity,Maturity principal,2026-08-21,2026-08-21,500000.00,500000.00,0.00,1,EXT-R,MAT,MATCHED,Matched entitlement,"500,000 face × 100% redemption"
+EV-008,PORT-105,SEC-R01,Synthetic Treasury maturity,Coupon,2026-08-21,2026-08-21,8000.00,8000.00,0.00,1,EXT-R,INT,MATCHED,Matched entitlement,"500,000 × 3.20% ÷ 2"
+EV-009,PORT-106,SEC-E01,Synthetic equity distribution B,Dividend,2026-08-18,2026-08-18,1600.00,1600.00,,1,EXT-E,UNKNOWN,BLOCKED,Transaction code mismatch,"2,000 shares × $0.80"
+EV-010,PORT-107,SEC-B02,Synthetic agency note,Coupon,2026-08-20,,5000.00,,,2,,,BLOCKED,Duplicate custodian notice,"200,000 × 5.00% ÷ 2"
+EV-011,PORT-108,SEC-B03,Synthetic September bond,Coupon,2026-09-02,,7800.00,,,0,,,EXCEPTION,Missing custodian notice,"300,000 × 5.20% ÷ 2"
+EV-012,PORT-109,SEC-X01,Synthetic corporate note with alias,Coupon,2026-08-19,2026-08-19,3300.00,3300.00,,1,EXT-X,INT,BLOCKED,Unmapped security identifier,"150,000 × 4.40% ÷ 2"
+EV-013,PORT-110,SEC-P01,Synthetic municipal note,Coupon,2026-08-18,2026-08-18,1800.00,1800.00,0.00,1,EXT-P,INT,MATCHED,Matched entitlement,"100,000 × 3.60% ÷ 2"
+EV-014,PORT-111,SEC-L01,Synthetic rescheduled bond,Coupon,2026-08-20,2026-08-24,8000.00,8000.00,,1,EXT-L,INT,EXCEPTION,Payment date mismatch,"400,000 × 4.00% ÷ 2"
+EV-999,PORT-112,SEC-E01,Synthetic equity distribution B,Dividend,2026-08-18,2026-08-18,,120.00,,1,EXT-E,DIV,EXCEPTION,Custodian-only notice,No internal entitlement

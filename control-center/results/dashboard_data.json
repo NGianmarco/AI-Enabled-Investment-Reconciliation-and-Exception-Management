@@ -1,0 +1,2429 @@
+{
+  "as_of": "2026-08-14",
+  "end": "2026-09-15",
+  "currency": "USD",
+  "batch_id": "DEMO-20260814-01",
+  "fingerprint": "48741bf13eb8ca0ee52c22ae4b5d20ea5f3eee79c30cae09e8e78e7bea0de7e0",
+  "before": [
+    {
+      "event": "EV-001",
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "description": "Synthetic Treasury 2028",
+      "kind": "Coupon",
+      "pay_date": "2026-08-17",
+      "custodian_pay_date": "2026-08-17",
+      "projected": "20000.00",
+      "custodian": "22500.00",
+      "variance": "2500.00",
+      "notice_count": 1,
+      "external_id": "EXT-T",
+      "source_code": "INT",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "1,000,000 × 4.00% ÷ 2"
+    },
+    {
+      "event": "EV-002",
+      "account": "PORT-102",
+      "security": "SEC-T01",
+      "description": "Synthetic Treasury 2028",
+      "kind": "Coupon",
+      "pay_date": "2026-08-17",
+      "custodian_pay_date": "2026-08-17",
+      "projected": "5000.00",
+      "custodian": "5625.00",
+      "variance": "625.00",
+      "notice_count": 1,
+      "external_id": "EXT-T",
+      "source_code": "INT",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "250,000 × 4.00% ÷ 2"
+    },
+    {
+      "event": "EV-003",
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "description": "Synthetic corporate bond 2031",
+      "kind": "Coupon",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "15000.00",
+      "custodian": "14900.00",
+      "variance": "-100.00",
+      "notice_count": 1,
+      "external_id": "EXT-C",
+      "source_code": "INT",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "500,000 × 6.00% ÷ 2"
+    },
+    {
+      "event": "EV-004",
+      "account": "PORT-101",
+      "security": "SEC-M01",
+      "description": "Synthetic agency MBS pool",
+      "kind": "Principal paydown",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "2026-08-20",
+      "projected": "5000.00",
+      "custodian": "10000.00",
+      "variance": "5000.00",
+      "notice_count": 1,
+      "external_id": "EXT-M",
+      "source_code": "P&I-PRIN",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "1,000,000 × (0.970000 − 0.965000)"
+    },
+    {
+      "event": "EV-005",
+      "account": "PORT-101",
+      "security": "SEC-M01",
+      "description": "Synthetic agency MBS pool",
+      "kind": "MBS interest",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "2026-08-20",
+      "projected": "3880.00",
+      "custodian": "3880.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-M",
+      "source_code": "P&I-INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "1,000,000 × 0.970000 × 4.80% ÷ 12"
+    },
+    {
+      "event": "EV-006",
+      "account": "PORT-104",
+      "security": "SEC-D01",
+      "description": "Synthetic equity distribution",
+      "kind": "Dividend",
+      "pay_date": "2026-08-19",
+      "custodian_pay_date": "2026-08-19",
+      "projected": "4000.00",
+      "custodian": "4500.00",
+      "variance": "500.00",
+      "notice_count": 1,
+      "external_id": "EXT-D",
+      "source_code": "DIV",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "10,000 shares × $0.40"
+    },
+    {
+      "event": "EV-007",
+      "account": "PORT-105",
+      "security": "SEC-R01",
+      "description": "Synthetic Treasury maturity",
+      "kind": "Maturity principal",
+      "pay_date": "2026-08-21",
+      "custodian_pay_date": "2026-08-21",
+      "projected": "500000.00",
+      "custodian": "500000.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-R",
+      "source_code": "MAT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "500,000 face × 100% redemption"
+    },
+    {
+      "event": "EV-008",
+      "account": "PORT-105",
+      "security": "SEC-R01",
+      "description": "Synthetic Treasury maturity",
+      "kind": "Coupon",
+      "pay_date": "2026-08-21",
+      "custodian_pay_date": "2026-08-21",
+      "projected": "8000.00",
+      "custodian": "8000.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-R",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "500,000 × 3.20% ÷ 2"
+    },
+    {
+      "event": "EV-009",
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "description": "Synthetic equity distribution B",
+      "kind": "Dividend",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "1600.00",
+      "custodian": "1600.00",
+      "variance": "",
+      "notice_count": 1,
+      "external_id": "EXT-E",
+      "source_code": "UNKNOWN",
+      "status": "BLOCKED",
+      "reason": "Transaction code mismatch",
+      "formula": "2,000 shares × $0.80"
+    },
+    {
+      "event": "EV-010",
+      "account": "PORT-107",
+      "security": "SEC-B02",
+      "description": "Synthetic agency note",
+      "kind": "Coupon",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "",
+      "projected": "5000.00",
+      "custodian": "",
+      "variance": "",
+      "notice_count": 2,
+      "external_id": "",
+      "source_code": "",
+      "status": "BLOCKED",
+      "reason": "Duplicate custodian notice",
+      "formula": "200,000 × 5.00% ÷ 2"
+    },
+    {
+      "event": "EV-011",
+      "account": "PORT-108",
+      "security": "SEC-B03",
+      "description": "Synthetic September bond",
+      "kind": "Coupon",
+      "pay_date": "2026-09-02",
+      "custodian_pay_date": "",
+      "projected": "7800.00",
+      "custodian": "",
+      "variance": "",
+      "notice_count": 0,
+      "external_id": "",
+      "source_code": "",
+      "status": "EXCEPTION",
+      "reason": "Missing custodian notice",
+      "formula": "300,000 × 5.20% ÷ 2"
+    },
+    {
+      "event": "EV-012",
+      "account": "PORT-109",
+      "security": "SEC-X01",
+      "description": "Synthetic corporate note with alias",
+      "kind": "Coupon",
+      "pay_date": "2026-08-19",
+      "custodian_pay_date": "2026-08-19",
+      "projected": "3300.00",
+      "custodian": "3300.00",
+      "variance": "",
+      "notice_count": 1,
+      "external_id": "EXT-X",
+      "source_code": "INT",
+      "status": "BLOCKED",
+      "reason": "Unmapped security identifier",
+      "formula": "150,000 × 4.40% ÷ 2"
+    },
+    {
+      "event": "EV-013",
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "description": "Synthetic municipal note",
+      "kind": "Coupon",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "1800.00",
+      "custodian": "1800.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-P",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "100,000 × 3.60% ÷ 2"
+    },
+    {
+      "event": "EV-014",
+      "account": "PORT-111",
+      "security": "SEC-L01",
+      "description": "Synthetic rescheduled bond",
+      "kind": "Coupon",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "2026-08-24",
+      "projected": "8000.00",
+      "custodian": "8000.00",
+      "variance": "",
+      "notice_count": 1,
+      "external_id": "EXT-L",
+      "source_code": "INT",
+      "status": "EXCEPTION",
+      "reason": "Payment date mismatch",
+      "formula": "400,000 × 4.00% ÷ 2"
+    },
+    {
+      "event": "EV-999",
+      "account": "PORT-112",
+      "security": "SEC-E01",
+      "description": "Synthetic equity distribution B",
+      "kind": "Dividend",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "",
+      "custodian": "120.00",
+      "variance": "",
+      "notice_count": 1,
+      "external_id": "EXT-E",
+      "source_code": "DIV",
+      "status": "EXCEPTION",
+      "reason": "Custodian-only notice",
+      "formula": "No internal entitlement"
+    }
+  ],
+  "after": [
+    {
+      "event": "EV-001",
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "description": "Synthetic Treasury 2028",
+      "kind": "Coupon",
+      "pay_date": "2026-08-17",
+      "custodian_pay_date": "2026-08-17",
+      "projected": "22500.00",
+      "custodian": "22500.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-T",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "1,000,000 × 4.50% ÷ 2",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "20000.00",
+      "baseline_reason": "Projected cash variance",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-002",
+      "account": "PORT-102",
+      "security": "SEC-T01",
+      "description": "Synthetic Treasury 2028",
+      "kind": "Coupon",
+      "pay_date": "2026-08-17",
+      "custodian_pay_date": "2026-08-17",
+      "projected": "5625.00",
+      "custodian": "5625.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-T",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "250,000 × 4.50% ÷ 2",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "5000.00",
+      "baseline_reason": "Projected cash variance",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-003",
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "description": "Synthetic corporate bond 2031",
+      "kind": "Coupon",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "15000.00",
+      "custodian": "14900.00",
+      "variance": "-100.00",
+      "notice_count": 1,
+      "external_id": "EXT-C",
+      "source_code": "INT",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "500,000 × 6.00% ÷ 2",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "15000.00",
+      "baseline_reason": "Projected cash variance",
+      "investigation": "Compare original face or shares, coupon/dividend terms, factor and entitlement dates. Inspect notice and independently validate terms.",
+      "recommended_action": "Review authorized reference data or missing entitlement; record received cash only under approved policy. Reproject and compare; never edit a rate solely to force a match."
+    },
+    {
+      "event": "EV-004",
+      "account": "PORT-101",
+      "security": "SEC-M01",
+      "description": "Synthetic agency MBS pool",
+      "kind": "Principal paydown",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "2026-08-20",
+      "projected": "10000.00",
+      "custodian": "10000.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-M",
+      "source_code": "P&I-PRIN",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "1,000,000 × (0.970000 − 0.960000)",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "5000.00",
+      "baseline_reason": "Projected cash variance",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-005",
+      "account": "PORT-101",
+      "security": "SEC-M01",
+      "description": "Synthetic agency MBS pool",
+      "kind": "MBS interest",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "2026-08-20",
+      "projected": "3880.00",
+      "custodian": "3880.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-M",
+      "source_code": "P&I-INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "1,000,000 × 0.970000 × 4.80% ÷ 12",
+      "baseline_status": "MATCHED",
+      "baseline_projected": "3880.00",
+      "baseline_reason": "Matched entitlement",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-006",
+      "account": "PORT-104",
+      "security": "SEC-D01",
+      "description": "Synthetic equity distribution",
+      "kind": "Dividend",
+      "pay_date": "2026-08-19",
+      "custodian_pay_date": "2026-08-19",
+      "projected": "4000.00",
+      "custodian": "4500.00",
+      "variance": "500.00",
+      "notice_count": 1,
+      "external_id": "EXT-D",
+      "source_code": "DIV",
+      "status": "EXCEPTION",
+      "reason": "Projected cash variance",
+      "formula": "10,000 shares × $0.40",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "4000.00",
+      "baseline_reason": "Projected cash variance",
+      "investigation": "Compare original face or shares, coupon/dividend terms, factor and entitlement dates. Inspect notice and independently validate terms.",
+      "recommended_action": "Review authorized reference data or missing entitlement; record received cash only under approved policy. Reproject and compare; never edit a rate solely to force a match."
+    },
+    {
+      "event": "EV-007",
+      "account": "PORT-105",
+      "security": "SEC-R01",
+      "description": "Synthetic Treasury maturity",
+      "kind": "Maturity principal",
+      "pay_date": "2026-08-21",
+      "custodian_pay_date": "2026-08-21",
+      "projected": "500000.00",
+      "custodian": "500000.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-R",
+      "source_code": "MAT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "500,000 face × 100% redemption",
+      "baseline_status": "MATCHED",
+      "baseline_projected": "500000.00",
+      "baseline_reason": "Matched entitlement",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-008",
+      "account": "PORT-105",
+      "security": "SEC-R01",
+      "description": "Synthetic Treasury maturity",
+      "kind": "Coupon",
+      "pay_date": "2026-08-21",
+      "custodian_pay_date": "2026-08-21",
+      "projected": "8000.00",
+      "custodian": "8000.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-R",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "500,000 × 3.20% ÷ 2",
+      "baseline_status": "MATCHED",
+      "baseline_projected": "8000.00",
+      "baseline_reason": "Matched entitlement",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-009",
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "description": "Synthetic equity distribution B",
+      "kind": "Dividend",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "1600.00",
+      "custodian": "1600.00",
+      "variance": "",
+      "notice_count": 1,
+      "external_id": "EXT-E",
+      "source_code": "UNKNOWN",
+      "status": "BLOCKED",
+      "reason": "Transaction code mismatch",
+      "formula": "2,000 shares × $0.80",
+      "baseline_status": "BLOCKED",
+      "baseline_projected": "1600.00",
+      "baseline_reason": "Transaction code mismatch",
+      "investigation": "Verify source transaction code, approved mapping, event type and principal versus income classification.",
+      "recommended_action": "Require effective-dated mapping approval, assess other impacted accounts, replay validated records."
+    },
+    {
+      "event": "EV-010",
+      "account": "PORT-107",
+      "security": "SEC-B02",
+      "description": "Synthetic agency note",
+      "kind": "Coupon",
+      "pay_date": "2026-08-20",
+      "custodian_pay_date": "",
+      "projected": "5000.00",
+      "custodian": "",
+      "variance": "",
+      "notice_count": 2,
+      "external_id": "",
+      "source_code": "",
+      "status": "BLOCKED",
+      "reason": "Duplicate custodian notice",
+      "formula": "200,000 × 5.00% ÷ 2",
+      "baseline_status": "BLOCKED",
+      "baseline_projected": "5000.00",
+      "baseline_reason": "Duplicate custodian notice",
+      "investigation": "Check source file lineage, event identifiers, replay history and whether amounts represent a legitimate split.",
+      "recommended_action": "Quarantine the duplicate group until source evidence establishes the valid event. Do not sum duplicated notices."
+    },
+    {
+      "event": "EV-011",
+      "account": "PORT-108",
+      "security": "SEC-B03",
+      "description": "Synthetic September bond",
+      "kind": "Coupon",
+      "pay_date": "2026-09-02",
+      "custodian_pay_date": "",
+      "projected": "7800.00",
+      "custodian": "",
+      "variance": "",
+      "notice_count": 0,
+      "external_id": "",
+      "source_code": "",
+      "status": "EXCEPTION",
+      "reason": "Missing custodian notice",
+      "formula": "300,000 × 5.20% ÷ 2",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "7800.00",
+      "baseline_reason": "Missing custodian notice",
+      "investigation": "Check notice delivery schedule, batch completeness, account entitlement and pay-date timing.",
+      "recommended_action": "Contact the custodian if notice is due; retain the projection as unreconciled. Never substitute zero."
+    },
+    {
+      "event": "EV-012",
+      "account": "PORT-109",
+      "security": "SEC-X01",
+      "description": "Synthetic corporate note with alias",
+      "kind": "Coupon",
+      "pay_date": "2026-08-19",
+      "custodian_pay_date": "2026-08-19",
+      "projected": "3300.00",
+      "custodian": "3300.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-X",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "150,000 × 4.40% ÷ 2",
+      "baseline_status": "BLOCKED",
+      "baseline_projected": "3300.00",
+      "baseline_reason": "Unmapped security identifier",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-013",
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "description": "Synthetic municipal note",
+      "kind": "Coupon",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "1800.00",
+      "custodian": "1800.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-P",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "100,000 × 3.60% ÷ 2",
+      "baseline_status": "MATCHED",
+      "baseline_projected": "1800.00",
+      "baseline_reason": "Matched entitlement",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-014",
+      "account": "PORT-111",
+      "security": "SEC-L01",
+      "description": "Synthetic rescheduled bond",
+      "kind": "Coupon",
+      "pay_date": "2026-08-24",
+      "custodian_pay_date": "2026-08-24",
+      "projected": "8000.00",
+      "custodian": "8000.00",
+      "variance": "0.00",
+      "notice_count": 1,
+      "external_id": "EXT-L",
+      "source_code": "INT",
+      "status": "MATCHED",
+      "reason": "Matched entitlement",
+      "formula": "400,000 × 4.00% ÷ 2",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "8000.00",
+      "baseline_reason": "Payment date mismatch",
+      "investigation": "Verify correct pay-date, account, identity and event classification before settlement.",
+      "recommended_action": "Continue to actual receipt reconciliation; match does not represent posted cash."
+    },
+    {
+      "event": "EV-999",
+      "account": "PORT-112",
+      "security": "SEC-E01",
+      "description": "Synthetic equity distribution B",
+      "kind": "Dividend",
+      "pay_date": "2026-08-18",
+      "custodian_pay_date": "2026-08-18",
+      "projected": "",
+      "custodian": "120.00",
+      "variance": "",
+      "notice_count": 1,
+      "external_id": "EXT-E",
+      "source_code": "DIV",
+      "status": "EXCEPTION",
+      "reason": "Custodian-only notice",
+      "formula": "No internal entitlement",
+      "baseline_status": "EXCEPTION",
+      "baseline_projected": "",
+      "baseline_reason": "Custodian-only notice",
+      "investigation": "Check security/account identifier, corporate action history and entitlement position.",
+      "recommended_action": "Confirm entitlement before creating a missing internal event; escalate unmatched notice."
+    }
+  ],
+  "audit": [
+    {
+      "request": "CR-001",
+      "security": "SEC-T01",
+      "field": "rate",
+      "before": "0.0400",
+      "after": "0.0450",
+      "effective_date": "2026-08-13",
+      "evidence": "NOTICE-001",
+      "source": "Synthetic issuer coupon correction",
+      "reviewer": "Demo reviewer A",
+      "impacted_accounts": 2,
+      "disposition": "APPROVED / SIMULATED"
+    },
+    {
+      "request": "CR-002",
+      "security": "SEC-M01",
+      "field": "end_factor",
+      "before": "0.965000",
+      "after": "0.960000",
+      "effective_date": "2026-08-13",
+      "evidence": "NOTICE-002",
+      "source": "Synthetic agency monthly factor notice",
+      "reviewer": "Demo reviewer A",
+      "impacted_accounts": 1,
+      "disposition": "APPROVED / SIMULATED"
+    },
+    {
+      "request": "CR-003",
+      "security": "SEC-X01",
+      "field": "alias",
+      "before": null,
+      "after": "EXT-X",
+      "effective_date": "2026-08-14",
+      "evidence": "NOTICE-003",
+      "source": "Synthetic custodian cross-reference plus issuer identifier",
+      "reviewer": "Demo reviewer B",
+      "impacted_accounts": 1,
+      "disposition": "APPROVED / SIMULATED"
+    },
+    {
+      "request": "CR-005",
+      "security": "SEC-L01",
+      "field": "pay_date",
+      "before": "2026-08-20",
+      "after": "2026-08-24",
+      "effective_date": "2026-08-14",
+      "evidence": "NOTICE-005",
+      "source": "Synthetic revised payment calendar",
+      "reviewer": "Demo reviewer B",
+      "impacted_accounts": 1,
+      "disposition": "APPROVED / SIMULATED"
+    }
+  ],
+  "requests": [
+    {
+      "request": "CR-001",
+      "notice": "NOTICE-001",
+      "security": "SEC-T01",
+      "field": "rate",
+      "before": "0.0400",
+      "after": "0.0450",
+      "approved": true,
+      "reviewer": "Demo reviewer A",
+      "disposition": "Applied in simulation"
+    },
+    {
+      "request": "CR-002",
+      "notice": "NOTICE-002",
+      "security": "SEC-M01",
+      "field": "end_factor",
+      "before": "0.965000",
+      "after": "0.960000",
+      "approved": true,
+      "reviewer": "Demo reviewer A",
+      "disposition": "Applied in simulation"
+    },
+    {
+      "request": "CR-003",
+      "notice": "NOTICE-003",
+      "security": "SEC-X01",
+      "field": "alias",
+      "before": null,
+      "after": "EXT-X",
+      "approved": true,
+      "reviewer": "Demo reviewer B",
+      "disposition": "Applied in simulation"
+    },
+    {
+      "request": "CR-004",
+      "notice": "NOTICE-004",
+      "security": "SEC-D01",
+      "field": "dividend",
+      "before": "0.40",
+      "after": "0.45",
+      "approved": false,
+      "reviewer": null,
+      "disposition": "Held — pending approval"
+    },
+    {
+      "request": "CR-005",
+      "notice": "NOTICE-005",
+      "security": "SEC-L01",
+      "field": "pay_date",
+      "before": "2026-08-20",
+      "after": "2026-08-24",
+      "approved": true,
+      "reviewer": "Demo reviewer B",
+      "disposition": "Applied in simulation"
+    }
+  ],
+  "balances": [
+    {
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "control": "Closing cash",
+      "expected": "10500.00",
+      "observed": "10500.00",
+      "variance": "0.00",
+      "unit": "USD",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "control": "Closing position",
+      "expected": "1000000.00",
+      "observed": "1000000.00",
+      "variance": "0.00",
+      "unit": "units",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "control": "Market value",
+      "expected": "1002000.00",
+      "observed": "1002000.00",
+      "variance": "0.00",
+      "unit": "USD",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "control": "Closing cash",
+      "expected": "17000.00",
+      "observed": "16900.00",
+      "variance": "-100.00",
+      "unit": "USD",
+      "status": "EXCEPTION"
+    },
+    {
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "control": "Closing position",
+      "expected": "500000.00",
+      "observed": "500000.00",
+      "variance": "0.00",
+      "unit": "units",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "control": "Market value",
+      "expected": "492500.00",
+      "observed": "492500.00",
+      "variance": "0.00",
+      "unit": "USD",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "control": "Closing cash",
+      "expected": "4500.00",
+      "observed": "4500.00",
+      "variance": "0.00",
+      "unit": "USD",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "control": "Closing position",
+      "expected": "2000.00",
+      "observed": "1990.00",
+      "variance": "-10.00",
+      "unit": "units",
+      "status": "EXCEPTION"
+    },
+    {
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "control": "Market value",
+      "expected": "110000.00",
+      "observed": "109450.00",
+      "variance": "-550.00",
+      "unit": "USD",
+      "status": "EXCEPTION"
+    },
+    {
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "control": "Closing cash",
+      "expected": "5000.00",
+      "observed": "5000.00",
+      "variance": "0.00",
+      "unit": "USD",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "control": "Closing position",
+      "expected": "100000.00",
+      "observed": "100000.00",
+      "variance": "0.00",
+      "unit": "units",
+      "status": "MATCHED"
+    },
+    {
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "control": "Market value",
+      "expected": "",
+      "observed": "",
+      "variance": "",
+      "unit": "USD",
+      "status": "BLOCKED"
+    }
+  ],
+  "migration": [
+    {
+      "account": "MIG-01",
+      "external_id": "EXT-T",
+      "security": "SEC-T01",
+      "units": "10000",
+      "legacy_market_value": "10020",
+      "target_market_value": "10020.00",
+      "variance": "0.00",
+      "status": "MATCHED"
+    },
+    {
+      "account": "MIG-02",
+      "external_id": "EXT-E",
+      "security": "SEC-E01",
+      "units": "100",
+      "legacy_market_value": "5500",
+      "target_market_value": "5500.00",
+      "variance": "0.00",
+      "status": "MATCHED"
+    },
+    {
+      "account": "MIG-03",
+      "external_id": "EXT-UNMAPPED",
+      "security": "Unmapped",
+      "units": "50",
+      "legacy_market_value": "2000",
+      "target_market_value": "",
+      "variance": "",
+      "status": "BLOCKED"
+    },
+    {
+      "account": "MIG-04",
+      "external_id": "EXT-C",
+      "security": "SEC-C01",
+      "units": "10000",
+      "legacy_market_value": "9800",
+      "target_market_value": "9850.00",
+      "variance": "50.00",
+      "status": "EXCEPTION"
+    },
+    {
+      "account": "MIG-05",
+      "external_id": "EXT-X",
+      "security": "SEC-X01",
+      "units": "15000",
+      "legacy_market_value": "15000",
+      "target_market_value": "15000.00",
+      "variance": "0.00",
+      "status": "MATCHED"
+    }
+  ],
+  "performance": [
+    {
+      "period": "Daily",
+      "start": "2026-08-14",
+      "end": "2026-08-14",
+      "observations": 1,
+      "expected_pct": "0.0400",
+      "reported_pct": "0.0400",
+      "variance_bp": "0.0000",
+      "status": "MATCHED"
+    },
+    {
+      "period": "MTD",
+      "start": "2026-08-03",
+      "end": "2026-08-14",
+      "observations": 10,
+      "expected_pct": "0.2997",
+      "reported_pct": "0.7997",
+      "variance_bp": "50.0000",
+      "status": "EXCEPTION"
+    },
+    {
+      "period": "YTD",
+      "start": "2026-01-01",
+      "end": "2026-08-14",
+      "observations": 162,
+      "expected_pct": "4.8099",
+      "reported_pct": "4.8099",
+      "variance_bp": "0.0000",
+      "status": "MATCHED"
+    },
+    {
+      "period": "ITD",
+      "start": "2025-12-29",
+      "end": "2026-08-14",
+      "observations": 165,
+      "expected_pct": "5.0615",
+      "reported_pct": "5.0615",
+      "variance_bp": "0.0000",
+      "status": "MATCHED"
+    }
+  ],
+  "daily": [
+    {
+      "date": "2025-12-29",
+      "opening": "1000000.00",
+      "external_flow": "0.00",
+      "closing": "1001100.00",
+      "daily_return": "0.0011"
+    },
+    {
+      "date": "2025-12-30",
+      "opening": "1001100.00",
+      "external_flow": "0.00",
+      "closing": "1000399.23",
+      "daily_return": "-0.0007"
+    },
+    {
+      "date": "2025-12-31",
+      "opening": "1000399.23",
+      "external_flow": "0.00",
+      "closing": "1002400.03",
+      "daily_return": "0.002000001539385431154320261"
+    },
+    {
+      "date": "2026-01-01",
+      "opening": "1002400.03",
+      "external_flow": "0.00",
+      "closing": "1001096.91",
+      "daily_return": "-0.0012999999610933770622492898"
+    },
+    {
+      "date": "2026-01-02",
+      "opening": "1001096.91",
+      "external_flow": "0.00",
+      "closing": "1001497.35",
+      "daily_return": "0.000400001234645704779969803"
+    },
+    {
+      "date": "2026-01-05",
+      "opening": "1001497.35",
+      "external_flow": "50000.00",
+      "closing": "1052654.00",
+      "daily_return": "0.001100002772237134026062928"
+    },
+    {
+      "date": "2026-01-06",
+      "opening": "1052654.00",
+      "external_flow": "0.00",
+      "closing": "1051917.14",
+      "daily_return": "-0.0007000020899554839481919035"
+    },
+    {
+      "date": "2026-01-07",
+      "opening": "1051917.14",
+      "external_flow": "0.00",
+      "closing": "1054020.97",
+      "daily_return": "0.001999995931238462375468091"
+    },
+    {
+      "date": "2026-01-08",
+      "opening": "1054020.97",
+      "external_flow": "0.00",
+      "closing": "1052650.74",
+      "daily_return": "-0.0013000025986200255579355314"
+    },
+    {
+      "date": "2026-01-09",
+      "opening": "1052650.74",
+      "external_flow": "0.00",
+      "closing": "1053071.80",
+      "daily_return": "0.000399999718805118590426298"
+    },
+    {
+      "date": "2026-01-12",
+      "opening": "1053071.80",
+      "external_flow": "0.00",
+      "closing": "1054230.18",
+      "daily_return": "0.001100000968594923916868726"
+    },
+    {
+      "date": "2026-01-13",
+      "opening": "1054230.18",
+      "external_flow": "0.00",
+      "closing": "1053492.22",
+      "daily_return": "-0.0006999989319220589947443925"
+    },
+    {
+      "date": "2026-01-14",
+      "opening": "1053492.22",
+      "external_flow": "0.00",
+      "closing": "1055599.20",
+      "daily_return": "0.001999995785445857397978696"
+    },
+    {
+      "date": "2026-01-15",
+      "opening": "1055599.20",
+      "external_flow": "0.00",
+      "closing": "1054226.92",
+      "daily_return": "-0.0013000009852224215402967338"
+    },
+    {
+      "date": "2026-01-16",
+      "opening": "1054226.92",
+      "external_flow": "0.00",
+      "closing": "1054648.61",
+      "daily_return": "0.000399999271504089461119054"
+    },
+    {
+      "date": "2026-01-19",
+      "opening": "1054648.61",
+      "external_flow": "0.00",
+      "closing": "1055808.72",
+      "daily_return": "0.001099996708856421855996188"
+    },
+    {
+      "date": "2026-01-20",
+      "opening": "1055808.72",
+      "external_flow": "0.00",
+      "closing": "1055069.65",
+      "daily_return": "-0.0007000036900623438684992107"
+    },
+    {
+      "date": "2026-01-21",
+      "opening": "1055069.65",
+      "external_flow": "0.00",
+      "closing": "1057179.79",
+      "daily_return": "0.002000000663463307848917842"
+    },
+    {
+      "date": "2026-01-22",
+      "opening": "1057179.79",
+      "external_flow": "0.00",
+      "closing": "1055805.46",
+      "daily_return": "-0.0012999964745826251559349238"
+    },
+    {
+      "date": "2026-01-23",
+      "opening": "1055805.46",
+      "external_flow": "0.00",
+      "closing": "1056227.78",
+      "daily_return": "0.000399997931437103952843737"
+    },
+    {
+      "date": "2026-01-26",
+      "opening": "1056227.78",
+      "external_flow": "0.00",
+      "closing": "1057389.63",
+      "daily_return": "0.001099999471704862752237022"
+    },
+    {
+      "date": "2026-01-27",
+      "opening": "1057389.63",
+      "external_flow": "0.00",
+      "closing": "1056649.46",
+      "daily_return": "-0.0006999974077672768551740005"
+    },
+    {
+      "date": "2026-01-28",
+      "opening": "1056649.46",
+      "external_flow": "0.00",
+      "closing": "1058762.76",
+      "daily_return": "0.002000001022098662691788060"
+    },
+    {
+      "date": "2026-01-29",
+      "opening": "1058762.76",
+      "external_flow": "0.00",
+      "closing": "1057386.37",
+      "daily_return": "-0.0012999985001361400357526742"
+    },
+    {
+      "date": "2026-01-30",
+      "opening": "1057386.37",
+      "external_flow": "0.00",
+      "closing": "1057809.32",
+      "daily_return": "0.000399995698828612666910015"
+    },
+    {
+      "date": "2026-02-02",
+      "opening": "1057809.32",
+      "external_flow": "0.00",
+      "closing": "1058972.91",
+      "daily_return": "0.001099999761771809686834675"
+    },
+    {
+      "date": "2026-02-03",
+      "opening": "1058972.91",
+      "external_flow": "0.00",
+      "closing": "1058231.63",
+      "daily_return": "-0.0006999990207492654368278410"
+    },
+    {
+      "date": "2026-02-04",
+      "opening": "1058231.63",
+      "external_flow": "0.00",
+      "closing": "1060348.09",
+      "daily_return": "0.001999996919388999930005872"
+    },
+    {
+      "date": "2026-02-05",
+      "opening": "1060348.09",
+      "external_flow": "0.00",
+      "closing": "1058969.64",
+      "daily_return": "-0.0012999976262512058658020500"
+    },
+    {
+      "date": "2026-02-06",
+      "opening": "1058969.64",
+      "external_flow": "0.00",
+      "closing": "1059393.23",
+      "daily_return": "0.000400002024609506274419727"
+    },
+    {
+      "date": "2026-02-09",
+      "opening": "1059393.23",
+      "external_flow": "0.00",
+      "closing": "1060558.56",
+      "daily_return": "0.001099997590129965244350297"
+    },
+    {
+      "date": "2026-02-10",
+      "opening": "1060558.56",
+      "external_flow": "0.00",
+      "closing": "1059816.17",
+      "daily_return": "-0.0006999990646438231567335612"
+    },
+    {
+      "date": "2026-02-11",
+      "opening": "1059816.17",
+      "external_flow": "0.00",
+      "closing": "1061935.80",
+      "daily_return": "0.001999997792069920956197526"
+    },
+    {
+      "date": "2026-02-12",
+      "opening": "1061935.80",
+      "external_flow": "0.00",
+      "closing": "1060555.28",
+      "daily_return": "-0.0013000032582007311553108954"
+    },
+    {
+      "date": "2026-02-13",
+      "opening": "1060555.28",
+      "external_flow": "0.00",
+      "closing": "1060979.50",
+      "daily_return": "0.000399998008590367868424548"
+    },
+    {
+      "date": "2026-02-16",
+      "opening": "1060979.50",
+      "external_flow": "0.00",
+      "closing": "1062146.58",
+      "daily_return": "0.001100002403439463250703713"
+    },
+    {
+      "date": "2026-02-17",
+      "opening": "1062146.58",
+      "external_flow": "0.00",
+      "closing": "1061403.08",
+      "daily_return": "-0.0006999975464780011813435392"
+    },
+    {
+      "date": "2026-02-18",
+      "opening": "1061403.08",
+      "external_flow": "0.00",
+      "closing": "1063525.89",
+      "daily_return": "0.002000003617852701162314321"
+    },
+    {
+      "date": "2026-02-19",
+      "opening": "1063525.89",
+      "external_flow": "0.00",
+      "closing": "1062143.31",
+      "daily_return": "-0.0012999965614377286104431365"
+    },
+    {
+      "date": "2026-02-20",
+      "opening": "1062143.31",
+      "external_flow": "0.00",
+      "closing": "1062568.17",
+      "daily_return": "0.000400002519434030046284432"
+    },
+    {
+      "date": "2026-02-23",
+      "opening": "1062568.17",
+      "external_flow": "0.00",
+      "closing": "1063736.99",
+      "daily_return": "0.001099995306654066251579887"
+    },
+    {
+      "date": "2026-02-24",
+      "opening": "1063736.99",
+      "external_flow": "0.00",
+      "closing": "1062992.37",
+      "daily_return": "-0.0007000038609167854546451374"
+    },
+    {
+      "date": "2026-02-25",
+      "opening": "1062992.37",
+      "external_flow": "0.00",
+      "closing": "1065118.35",
+      "daily_return": "0.001999995540889912502382308"
+    },
+    {
+      "date": "2026-02-26",
+      "opening": "1065118.35",
+      "external_flow": "0.00",
+      "closing": "1063733.70",
+      "daily_return": "-0.0012999963806838930152691483"
+    },
+    {
+      "date": "2026-02-27",
+      "opening": "1063733.70",
+      "external_flow": "0.00",
+      "closing": "1064159.19",
+      "daily_return": "0.000399996728504511984531467"
+    },
+    {
+      "date": "2026-03-02",
+      "opening": "1064159.19",
+      "external_flow": "0.00",
+      "closing": "1065329.77",
+      "daily_return": "0.001100004596116864808544293"
+    },
+    {
+      "date": "2026-03-03",
+      "opening": "1065329.77",
+      "external_flow": "0.00",
+      "closing": "1064584.04",
+      "daily_return": "-0.0006999992124504321323903302"
+    },
+    {
+      "date": "2026-03-04",
+      "opening": "1064584.04",
+      "external_flow": "0.00",
+      "closing": "1066713.21",
+      "daily_return": "0.002000001803521307721276753"
+    },
+    {
+      "date": "2026-03-05",
+      "opening": "1066713.21",
+      "external_flow": "0.00",
+      "closing": "1065326.48",
+      "daily_return": "-0.0013000026501968603163731328"
+    },
+    {
+      "date": "2026-03-06",
+      "opening": "1065326.48",
+      "external_flow": "0.00",
+      "closing": "1065752.61",
+      "daily_return": "0.000399999444301806897731482"
+    },
+    {
+      "date": "2026-03-09",
+      "opening": "1065752.61",
+      "external_flow": "0.00",
+      "closing": "1066924.94",
+      "daily_return": "0.001100001997649341904966107"
+    },
+    {
+      "date": "2026-03-10",
+      "opening": "1066924.94",
+      "external_flow": "0.00",
+      "closing": "1066178.09",
+      "daily_return": "-0.0007000023825481106477837138"
+    },
+    {
+      "date": "2026-03-11",
+      "opening": "1066178.09",
+      "external_flow": "0.00",
+      "closing": "1068310.45",
+      "daily_return": "0.002000003582891109683186230"
+    },
+    {
+      "date": "2026-03-12",
+      "opening": "1068310.45",
+      "external_flow": "0.00",
+      "closing": "1066921.65",
+      "daily_return": "-0.0012999966442338928726195648"
+    },
+    {
+      "date": "2026-03-13",
+      "opening": "1066921.65",
+      "external_flow": "0.00",
+      "closing": "1067348.42",
+      "daily_return": "0.000400001255949769132531897"
+    },
+    {
+      "date": "2026-03-16",
+      "opening": "1067348.42",
+      "external_flow": "0.00",
+      "closing": "1068522.50",
+      "daily_return": "0.001099996943828333019877427"
+    },
+    {
+      "date": "2026-03-17",
+      "opening": "1068522.50",
+      "external_flow": "0.00",
+      "closing": "1067774.53",
+      "daily_return": "-0.0007000039774548500382537569"
+    },
+    {
+      "date": "2026-03-18",
+      "opening": "1067774.53",
+      "external_flow": "0.00",
+      "closing": "1069910.08",
+      "daily_return": "0.002000000880335664121900342"
+    },
+    {
+      "date": "2026-03-19",
+      "opening": "1069910.08",
+      "external_flow": "0.00",
+      "closing": "1068519.20",
+      "daily_return": "-0.0012999970988216131209830269"
+    },
+    {
+      "date": "2026-03-20",
+      "opening": "1068519.20",
+      "external_flow": "0.00",
+      "closing": "1068946.61",
+      "daily_return": "0.000400002171229117829609426"
+    },
+    {
+      "date": "2026-03-23",
+      "opening": "1068946.61",
+      "external_flow": "0.00",
+      "closing": "1070122.45",
+      "daily_return": "0.001099998810978969286408046"
+    },
+    {
+      "date": "2026-03-24",
+      "opening": "1070122.45",
+      "external_flow": "0.00",
+      "closing": "1069373.36",
+      "daily_return": "-0.0007000040042146578646210067"
+    },
+    {
+      "date": "2026-03-25",
+      "opening": "1069373.36",
+      "external_flow": "0.00",
+      "closing": "1071512.11",
+      "daily_return": "0.002000003067216860535968467"
+    },
+    {
+      "date": "2026-03-26",
+      "opening": "1071512.11",
+      "external_flow": "0.00",
+      "closing": "1070119.14",
+      "daily_return": "-0.0013000039728902363968616276"
+    },
+    {
+      "date": "2026-03-27",
+      "opening": "1070119.14",
+      "external_flow": "0.00",
+      "closing": "1070547.19",
+      "daily_return": "0.000400002190410312631171142"
+    },
+    {
+      "date": "2026-03-30",
+      "opening": "1070547.19",
+      "external_flow": "0.00",
+      "closing": "1071724.79",
+      "daily_return": "0.001099998216799765734754766"
+    },
+    {
+      "date": "2026-03-31",
+      "opening": "1071724.79",
+      "external_flow": "0.00",
+      "closing": "1070974.58",
+      "daily_return": "-0.0007000024698504921212095878"
+    },
+    {
+      "date": "2026-04-01",
+      "opening": "1070974.58",
+      "external_flow": "0.00",
+      "closing": "1073116.53",
+      "daily_return": "0.002000000784332341482838930"
+    },
+    {
+      "date": "2026-04-02",
+      "opening": "1073116.53",
+      "external_flow": "0.00",
+      "closing": "1071721.48",
+      "daily_return": "-0.0012999986124526476169368111"
+    },
+    {
+      "date": "2026-04-03",
+      "opening": "1071721.48",
+      "external_flow": "0.00",
+      "closing": "1072150.17",
+      "daily_return": "0.000400001313774171998493489"
+    },
+    {
+      "date": "2026-04-06",
+      "opening": "1072150.17",
+      "external_flow": "0.00",
+      "closing": "1073329.54",
+      "daily_return": "0.001100004489109953692401131"
+    },
+    {
+      "date": "2026-04-07",
+      "opening": "1073329.54",
+      "external_flow": "0.00",
+      "closing": "1072578.21",
+      "daily_return": "-0.0006999993683207489099759613"
+    },
+    {
+      "date": "2026-04-08",
+      "opening": "1072578.21",
+      "external_flow": "0.00",
+      "closing": "1074723.37",
+      "daily_return": "0.002000003337751938853950800"
+    },
+    {
+      "date": "2026-04-09",
+      "opening": "1074723.37",
+      "external_flow": "0.00",
+      "closing": "1073326.23",
+      "daily_return": "-0.0012999996454901692516465888"
+    },
+    {
+      "date": "2026-04-10",
+      "opening": "1073326.23",
+      "external_flow": "0.00",
+      "closing": "1073755.56",
+      "daily_return": "0.000399999541611873213980804"
+    },
+    {
+      "date": "2026-04-13",
+      "opening": "1073755.56",
+      "external_flow": "0.00",
+      "closing": "1074936.69",
+      "daily_return": "0.001099998960657302673245296"
+    },
+    {
+      "date": "2026-04-14",
+      "opening": "1074936.69",
+      "external_flow": "0.00",
+      "closing": "1074184.23",
+      "daily_return": "-0.0007000040160504708421479222"
+    },
+    {
+      "date": "2026-04-15",
+      "opening": "1074184.23",
+      "external_flow": "0.00",
+      "closing": "1076332.60",
+      "daily_return": "0.002000001433646070190399276"
+    },
+    {
+      "date": "2026-04-16",
+      "opening": "1076332.60",
+      "external_flow": "0.00",
+      "closing": "1074933.37",
+      "daily_return": "-0.0012999977887875922368234503"
+    },
+    {
+      "date": "2026-04-17",
+      "opening": "1074933.37",
+      "external_flow": "0.00",
+      "closing": "1075363.34",
+      "daily_return": "0.000399996885388347372637618"
+    },
+    {
+      "date": "2026-04-20",
+      "opening": "1075363.34",
+      "external_flow": "0.00",
+      "closing": "1076546.24",
+      "daily_return": "0.001100000303153350940901519"
+    },
+    {
+      "date": "2026-04-21",
+      "opening": "1076546.24",
+      "external_flow": "0.00",
+      "closing": "1075792.66",
+      "daily_return": "-0.0006999978003731637203061524"
+    },
+    {
+      "date": "2026-04-22",
+      "opening": "1075792.66",
+      "external_flow": "0.00",
+      "closing": "1077944.25",
+      "daily_return": "0.002000004350280657241145334"
+    },
+    {
+      "date": "2026-04-23",
+      "opening": "1077944.25",
+      "external_flow": "0.00",
+      "closing": "1076542.92",
+      "daily_return": "-0.0013000022960371095258405061"
+    },
+    {
+      "date": "2026-04-24",
+      "opening": "1076542.92",
+      "external_flow": "0.00",
+      "closing": "1076973.54",
+      "daily_return": "0.000400002630642910177701043"
+    },
+    {
+      "date": "2026-04-27",
+      "opening": "1076973.54",
+      "external_flow": "0.00",
+      "closing": "1078158.21",
+      "daily_return": "0.001099999169896040342829593"
+    },
+    {
+      "date": "2026-04-28",
+      "opening": "1078158.21",
+      "external_flow": "0.00",
+      "closing": "1077403.50",
+      "daily_return": "-0.0006999993071517769177864907"
+    },
+    {
+      "date": "2026-04-29",
+      "opening": "1077403.50",
+      "external_flow": "0.00",
+      "closing": "1079558.31",
+      "daily_return": "0.002000002784472112815672123"
+    },
+    {
+      "date": "2026-04-30",
+      "opening": "1079558.31",
+      "external_flow": "0.00",
+      "closing": "1078154.88",
+      "daily_return": "-0.0013000038877010728582136522"
+    },
+    {
+      "date": "2026-05-01",
+      "opening": "1078154.88",
+      "external_flow": "0.00",
+      "closing": "1078586.14",
+      "daily_return": "0.000399998189499452991392109"
+    },
+    {
+      "date": "2026-05-04",
+      "opening": "1078586.14",
+      "external_flow": "0.00",
+      "closing": "1079772.58",
+      "daily_return": "0.001099995592377999591205576"
+    },
+    {
+      "date": "2026-05-05",
+      "opening": "1079772.58",
+      "external_flow": "0.00",
+      "closing": "1079016.74",
+      "daily_return": "-0.0006999992535465199533035003"
+    },
+    {
+      "date": "2026-05-06",
+      "opening": "1079016.74",
+      "external_flow": "0.00",
+      "closing": "1081174.77",
+      "daily_return": "0.001999996774841509873146176"
+    },
+    {
+      "date": "2026-05-07",
+      "opening": "1081174.77",
+      "external_flow": "0.00",
+      "closing": "1079769.24",
+      "daily_return": "-0.0013000025888506443782442315"
+    },
+    {
+      "date": "2026-05-08",
+      "opening": "1079769.24",
+      "external_flow": "0.00",
+      "closing": "1080201.15",
+      "daily_return": "0.000400002133789252970384672"
+    },
+    {
+      "date": "2026-05-11",
+      "opening": "1080201.15",
+      "external_flow": "0.00",
+      "closing": "1081389.37",
+      "daily_return": "0.001099998828921817015284607"
+    },
+    {
+      "date": "2026-05-12",
+      "opening": "1081389.37",
+      "external_flow": "0.00",
+      "closing": "1080632.40",
+      "daily_return": "-0.0006999976335998198317780764"
+    },
+    {
+      "date": "2026-05-13",
+      "opening": "1080632.40",
+      "external_flow": "0.00",
+      "closing": "1082793.66",
+      "daily_return": "0.001999995558156501692897603"
+    },
+    {
+      "date": "2026-05-14",
+      "opening": "1082793.66",
+      "external_flow": "0.00",
+      "closing": "1081386.03",
+      "daily_return": "-0.0012999983764219675981479241"
+    },
+    {
+      "date": "2026-05-15",
+      "opening": "1081386.03",
+      "external_flow": "0.00",
+      "closing": "1081818.58",
+      "daily_return": "0.000399995920050862872715306"
+    },
+    {
+      "date": "2026-05-18",
+      "opening": "1081818.58",
+      "external_flow": "0.00",
+      "closing": "1083008.58",
+      "daily_return": "0.001099999595126199440945080"
+    },
+    {
+      "date": "2026-05-19",
+      "opening": "1083008.58",
+      "external_flow": "0.00",
+      "closing": "1082250.47",
+      "daily_return": "-0.0007000036878747534945660357"
+    },
+    {
+      "date": "2026-05-20",
+      "opening": "1082250.47",
+      "external_flow": "0.00",
+      "closing": "1084414.97",
+      "daily_return": "0.001999999131439508637958827"
+    },
+    {
+      "date": "2026-05-21",
+      "opening": "1084414.97",
+      "external_flow": "0.00",
+      "closing": "1083005.23",
+      "daily_return": "-0.0013000004970421977852260745"
+    },
+    {
+      "date": "2026-05-22",
+      "opening": "1083005.23",
+      "external_flow": "0.00",
+      "closing": "1083438.43",
+      "daily_return": "0.000399998068338044867982770"
+    },
+    {
+      "date": "2026-05-25",
+      "opening": "1083438.43",
+      "external_flow": "0.00",
+      "closing": "1084630.21",
+      "daily_return": "0.001099997902049680848038591"
+    },
+    {
+      "date": "2026-05-26",
+      "opening": "1084630.21",
+      "external_flow": "0.00",
+      "closing": "1083870.97",
+      "daily_return": "-0.0006999989424967242983209918"
+    },
+    {
+      "date": "2026-05-27",
+      "opening": "1083870.97",
+      "external_flow": "0.00",
+      "closing": "1086038.71",
+      "daily_return": "0.001999998210119051347966262"
+    },
+    {
+      "date": "2026-05-28",
+      "opening": "1086038.71",
+      "external_flow": "0.00",
+      "closing": "1084626.86",
+      "daily_return": "-0.0012999997025888699676275812"
+    },
+    {
+      "date": "2026-05-29",
+      "opening": "1084626.86",
+      "external_flow": "0.00",
+      "closing": "1085060.71",
+      "daily_return": "0.000399999314049810641790671"
+    },
+    {
+      "date": "2026-06-01",
+      "opening": "1085060.71",
+      "external_flow": "0.00",
+      "closing": "1086254.28",
+      "daily_return": "0.001100002966654280570162752"
+    },
+    {
+      "date": "2026-06-02",
+      "opening": "1086254.28",
+      "external_flow": "0.00",
+      "closing": "1085493.90",
+      "daily_return": "-0.0007000018448719023689370412"
+    },
+    {
+      "date": "2026-06-03",
+      "opening": "1085493.90",
+      "external_flow": "0.00",
+      "closing": "1087664.89",
+      "daily_return": "0.002000002026727188425471576"
+    },
+    {
+      "date": "2026-06-04",
+      "opening": "1087664.89",
+      "external_flow": "0.00",
+      "closing": "1086250.93",
+      "daily_return": "-0.0012999959941705942167536547"
+    },
+    {
+      "date": "2026-06-05",
+      "opening": "1086250.93",
+      "external_flow": "0.00",
+      "closing": "1086685.43",
+      "daily_return": "0.000399999657537692510882361"
+    },
+    {
+      "date": "2026-06-08",
+      "opening": "1086685.43",
+      "external_flow": "0.00",
+      "closing": "1087880.78",
+      "daily_return": "0.001099996343928159596287216"
+    },
+    {
+      "date": "2026-06-09",
+      "opening": "1087880.78",
+      "external_flow": "0.00",
+      "closing": "1087119.26",
+      "daily_return": "-0.0007000031749802584066242994"
+    },
+    {
+      "date": "2026-06-10",
+      "opening": "1087119.26",
+      "external_flow": "0.00",
+      "closing": "1089293.50",
+      "daily_return": "0.002000001361396172854117220"
+    },
+    {
+      "date": "2026-06-11",
+      "opening": "1089293.50",
+      "external_flow": "0.00",
+      "closing": "1087877.42",
+      "daily_return": "-0.0012999985770593508544758598"
+    },
+    {
+      "date": "2026-06-12",
+      "opening": "1087877.42",
+      "external_flow": "0.00",
+      "closing": "1088312.57",
+      "daily_return": "0.000399999110193867246550627"
+    },
+    {
+      "date": "2026-06-15",
+      "opening": "1088312.57",
+      "external_flow": "0.00",
+      "closing": "1089509.71",
+      "daily_return": "0.001099996483547001575108151"
+    },
+    {
+      "date": "2026-06-16",
+      "opening": "1089509.71",
+      "external_flow": "0.00",
+      "closing": "1088747.05",
+      "daily_return": "-0.0007000029398544782129569088"
+    },
+    {
+      "date": "2026-06-17",
+      "opening": "1088747.05",
+      "external_flow": "0.00",
+      "closing": "1090924.54",
+      "daily_return": "0.001999996234203344110094259"
+    },
+    {
+      "date": "2026-06-18",
+      "opening": "1090924.54",
+      "external_flow": "0.00",
+      "closing": "1089506.34",
+      "daily_return": "-0.0012999982565246905161744734"
+    },
+    {
+      "date": "2026-06-19",
+      "opening": "1089506.34",
+      "external_flow": "0.00",
+      "closing": "1089942.14",
+      "daily_return": "0.000399997672340300470394693"
+    },
+    {
+      "date": "2026-06-22",
+      "opening": "1089942.14",
+      "external_flow": "0.00",
+      "closing": "1091141.08",
+      "daily_return": "0.001100003345131696623822619"
+    },
+    {
+      "date": "2026-06-23",
+      "opening": "1091141.08",
+      "external_flow": "0.00",
+      "closing": "1090377.28",
+      "daily_return": "-0.0007000011400908854059458562"
+    },
+    {
+      "date": "2026-06-24",
+      "opening": "1090377.28",
+      "external_flow": "0.00",
+      "closing": "1092558.03",
+      "daily_return": "0.001999995817961284006211135"
+    },
+    {
+      "date": "2026-06-25",
+      "opening": "1092558.03",
+      "external_flow": "0.00",
+      "closing": "1091137.70",
+      "daily_return": "-0.0013000041746066339377872679"
+    },
+    {
+      "date": "2026-06-26",
+      "opening": "1091137.70",
+      "external_flow": "0.00",
+      "closing": "1091574.16",
+      "daily_return": "0.000400004509055089930445992"
+    },
+    {
+      "date": "2026-06-29",
+      "opening": "1091574.16",
+      "external_flow": "0.00",
+      "closing": "1092774.89",
+      "daily_return": "0.001099998556213532940354689"
+    },
+    {
+      "date": "2026-06-30",
+      "opening": "1092774.89",
+      "external_flow": "0.00",
+      "closing": "1092009.95",
+      "daily_return": "-0.0006999977827089346827872299"
+    },
+    {
+      "date": "2026-07-01",
+      "opening": "1092009.95",
+      "external_flow": "0.00",
+      "closing": "1094193.97",
+      "daily_return": "0.002000000091574257175953388"
+    },
+    {
+      "date": "2026-07-02",
+      "opening": "1094193.97",
+      "external_flow": "0.00",
+      "closing": "1092771.52",
+      "daily_return": "-0.0012999980250302421242551721"
+    },
+    {
+      "date": "2026-07-03",
+      "opening": "1092771.52",
+      "external_flow": "0.00",
+      "closing": "1093208.63",
+      "daily_return": "0.000400001273825291493687537"
+    },
+    {
+      "date": "2026-07-06",
+      "opening": "1093208.63",
+      "external_flow": "0.00",
+      "closing": "1094411.16",
+      "daily_return": "0.001100000463772409114626181"
+    },
+    {
+      "date": "2026-07-07",
+      "opening": "1094411.16",
+      "external_flow": "0.00",
+      "closing": "1093645.07",
+      "daily_return": "-0.0007000019992486187732223052"
+    },
+    {
+      "date": "2026-07-08",
+      "opening": "1093645.07",
+      "external_flow": "0.00",
+      "closing": "1095832.36",
+      "daily_return": "0.001999999871987719013811309"
+    },
+    {
+      "date": "2026-07-09",
+      "opening": "1095832.36",
+      "external_flow": "0.00",
+      "closing": "1094407.78",
+      "daily_return": "-0.0012999981128500348356202951"
+    },
+    {
+      "date": "2026-07-10",
+      "opening": "1094407.78",
+      "external_flow": "0.00",
+      "closing": "1094845.54",
+      "daily_return": "0.000399997156452963081092132"
+    },
+    {
+      "date": "2026-07-13",
+      "opening": "1094845.54",
+      "external_flow": "0.00",
+      "closing": "1096049.87",
+      "daily_return": "0.001099999914143140227798708"
+    },
+    {
+      "date": "2026-07-14",
+      "opening": "1096049.87",
+      "external_flow": "0.00",
+      "closing": "1095282.64",
+      "daily_return": "-0.0006999955211891955244700681"
+    },
+    {
+      "date": "2026-07-15",
+      "opening": "1095282.64",
+      "external_flow": "0.00",
+      "closing": "1097473.21",
+      "daily_return": "0.002000004309389948881139940"
+    },
+    {
+      "date": "2026-07-16",
+      "opening": "1097473.21",
+      "external_flow": "0.00",
+      "closing": "1096046.49",
+      "daily_return": "-0.0013000043982850387755706583"
+    },
+    {
+      "date": "2026-07-17",
+      "opening": "1096046.49",
+      "external_flow": "0.00",
+      "closing": "1096484.91",
+      "daily_return": "0.000400001280967561877781297"
+    },
+    {
+      "date": "2026-07-20",
+      "opening": "1096484.91",
+      "external_flow": "0.00",
+      "closing": "1097691.04",
+      "daily_return": "0.001099996898270127584336751"
+    },
+    {
+      "date": "2026-07-21",
+      "opening": "1097691.04",
+      "external_flow": "0.00",
+      "closing": "1096922.66",
+      "daily_return": "-0.0006999966037802403853091486"
+    },
+    {
+      "date": "2026-07-22",
+      "opening": "1096922.66",
+      "external_flow": "0.00",
+      "closing": "1099116.51",
+      "daily_return": "0.002000004266481285016028386"
+    },
+    {
+      "date": "2026-07-23",
+      "opening": "1099116.51",
+      "external_flow": "0.00",
+      "closing": "1097687.66",
+      "daily_return": "-0.0012999986689309216181276360"
+    },
+    {
+      "date": "2026-07-24",
+      "opening": "1097687.66",
+      "external_flow": "0.00",
+      "closing": "1098126.74",
+      "daily_return": "0.000400004496725416408525536"
+    },
+    {
+      "date": "2026-07-27",
+      "opening": "1098126.74",
+      "external_flow": "0.00",
+      "closing": "1099334.68",
+      "daily_return": "0.001100000533636035490766758"
+    },
+    {
+      "date": "2026-07-28",
+      "opening": "1099334.68",
+      "external_flow": "0.00",
+      "closing": "1098565.15",
+      "daily_return": "-0.0006999961103746858963823465"
+    },
+    {
+      "date": "2026-07-29",
+      "opening": "1098565.15",
+      "external_flow": "0.00",
+      "closing": "1100762.28",
+      "daily_return": "0.001999999726916514691914267"
+    },
+    {
+      "date": "2026-07-30",
+      "opening": "1100762.28",
+      "external_flow": "0.00",
+      "closing": "1099331.29",
+      "daily_return": "-0.0012999991242432471432433168"
+    },
+    {
+      "date": "2026-07-31",
+      "opening": "1099331.29",
+      "external_flow": "0.00",
+      "closing": "1099771.02",
+      "daily_return": "0.000399997711335952240566172"
+    },
+    {
+      "date": "2026-08-03",
+      "opening": "1099771.02",
+      "external_flow": "50000.00",
+      "closing": "1151035.77",
+      "daily_return": "0.001100001633368703274500691"
+    },
+    {
+      "date": "2026-08-04",
+      "opening": "1151035.77",
+      "external_flow": "0.00",
+      "closing": "1150230.04",
+      "daily_return": "-0.0007000043100311296146773962"
+    },
+    {
+      "date": "2026-08-05",
+      "opening": "1150230.04",
+      "external_flow": "0.00",
+      "closing": "1152530.50",
+      "daily_return": "0.001999999930448695288813705"
+    },
+    {
+      "date": "2026-08-06",
+      "opening": "1152530.50",
+      "external_flow": "0.00",
+      "closing": "1151032.21",
+      "daily_return": "-0.0013000003036795989346919669"
+    },
+    {
+      "date": "2026-08-07",
+      "opening": "1151032.21",
+      "external_flow": "0.00",
+      "closing": "1151492.62",
+      "daily_return": "0.000399997494422853727090748"
+    },
+    {
+      "date": "2026-08-10",
+      "opening": "1151492.62",
+      "external_flow": "0.00",
+      "closing": "1152759.26",
+      "daily_return": "0.001099998365599598892783177"
+    },
+    {
+      "date": "2026-08-11",
+      "opening": "1152759.26",
+      "external_flow": "0.00",
+      "closing": "1151952.33",
+      "daily_return": "-0.0006999987143889869945612061"
+    },
+    {
+      "date": "2026-08-12",
+      "opening": "1151952.33",
+      "external_flow": "0.00",
+      "closing": "1154256.23",
+      "daily_return": "0.001999995954693715494286122"
+    },
+    {
+      "date": "2026-08-13",
+      "opening": "1154256.23",
+      "external_flow": "0.00",
+      "closing": "1152755.70",
+      "daily_return": "-0.0012999973151541924101202382"
+    },
+    {
+      "date": "2026-08-14",
+      "opening": "1152755.70",
+      "external_flow": "0.00",
+      "closing": "1153216.80",
+      "daily_return": "0.000399998022130794929055653"
+    }
+  ],
+  "batch": [
+    {
+      "stage": "01 Intake",
+      "outcome": "PASS",
+      "detail": "15/15 source rows; manifest count and checksum verified; simulated transient retrieval recovered in two attempts; SHA-256 dc009d2e044baf80…"
+    },
+    {
+      "stage": "02 Pre-balance",
+      "outcome": "REVIEW",
+      "detail": "15 union events; preserve missing and duplicate notices."
+    },
+    {
+      "stage": "03 Reference maintenance",
+      "outcome": "PASS",
+      "detail": "4 approved and independently evidenced simulated updates; one pending held."
+    },
+    {
+      "stage": "04 Reprojection",
+      "outcome": "REVIEW",
+      "detail": "5 events now match; unresolved exceptions retained."
+    },
+    {
+      "stage": "05 Position / cash / valuation",
+      "outcome": "REVIEW",
+      "detail": "12 checks; missing price blocks valuation, not coupon entitlement."
+    },
+    {
+      "stage": "06 Performance / onboarding",
+      "outcome": "REVIEW",
+      "detail": "Four return periods and five migration rows; discrepancies retained."
+    },
+    {
+      "stage": "07 Regression / replay",
+      "outcome": "PASS",
+      "detail": "All expected fault outcomes verified; second correction pass makes no additional updates."
+    }
+  ],
+  "impact": [
+    {
+      "security": "SEC-B02",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 0
+    },
+    {
+      "security": "SEC-B03",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 0
+    },
+    {
+      "security": "SEC-C01",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 0
+    },
+    {
+      "security": "SEC-D01",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 0
+    },
+    {
+      "security": "SEC-E01",
+      "affected_accounts": 2,
+      "affected_events": 2,
+      "resolved_events": 0
+    },
+    {
+      "security": "SEC-L01",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 1
+    },
+    {
+      "security": "SEC-M01",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 1
+    },
+    {
+      "security": "SEC-T01",
+      "affected_accounts": 2,
+      "affected_events": 2,
+      "resolved_events": 2
+    },
+    {
+      "security": "SEC-X01",
+      "affected_accounts": 1,
+      "affected_events": 1,
+      "resolved_events": 1
+    }
+  ],
+  "accounting": [
+    {
+      "control_id": "FI-01",
+      "domain": "Fixed income",
+      "account": "DEMO-101",
+      "control": "Coupon cash vs projection",
+      "expected": "22500.00",
+      "observed": "21500",
+      "variance_observed_minus_expected": "-1000.00",
+      "unit": "USD",
+      "status": "EXCEPTION",
+      "operational_action": "Verify position entitlement, coupon and pay-date terms; record received cash only under approved procedure; retain unexplained shortfall for investigation."
+    },
+    {
+      "control_id": "FI-02",
+      "domain": "Fixed income",
+      "account": "DEMO-102",
+      "control": "MBS principal distribution",
+      "expected": "10000.00",
+      "observed": "9000",
+      "variance_observed_minus_expected": "-1000.00",
+      "unit": "USD",
+      "status": "EXCEPTION",
+      "operational_action": "Reconcile factor dates, original face, principal allocation and actual custodian paydown; validate position and tax-lot adjustments."
+    },
+    {
+      "control_id": "FI-03",
+      "domain": "Fixed income",
+      "account": "DEMO-103",
+      "control": "Effective-interest book adjustment (discount)",
+      "expected": "2540.00",
+      "observed": "2400",
+      "variance_observed_minus_expected": "-140.00",
+      "unit": "USD",
+      "status": "EXCEPTION",
+      "operational_action": "Validate acquisition book value, yield, coupon, day-count and accounting policy; reconcile carrying value and accrued-income postings before approval."
+    },
+    {
+      "control_id": "FI-04",
+      "domain": "Fixed income",
+      "account": "DEMO-104",
+      "control": "Effective-interest book adjustment (premium)",
+      "expected": "-1640.00",
+      "observed": "-1640",
+      "variance_observed_minus_expected": "0.00",
+      "unit": "USD",
+      "status": "PASS",
+      "operational_action": "Validate acquisition book value, yield, coupon, day-count and accounting policy; reconcile carrying value and accrued-income postings before approval."
+    },
+    {
+      "control_id": "FI-05",
+      "domain": "Fixed income",
+      "account": "DEMO-105",
+      "control": "Bond maturity principal receipt",
+      "expected": "500000",
+      "observed": "500000",
+      "variance_observed_minus_expected": "0",
+      "unit": "USD",
+      "status": "PASS",
+      "operational_action": "Confirm maturity event, principal entitlement, final book accretion and separate tax-lot basis."
+    },
+    {
+      "control_id": "FI-06",
+      "domain": "Fixed income",
+      "account": "DEMO-105",
+      "control": "Position after full maturity",
+      "expected": "0",
+      "observed": "500000",
+      "variance_observed_minus_expected": "500000",
+      "unit": "face USD",
+      "status": "EXCEPTION",
+      "operational_action": "Investigate unclosed position and validate duplicate prevention before approved lot/position closure."
+    },
+    {
+      "control_id": "FEE-01",
+      "domain": "Advisory billing",
+      "account": "DEMO-201",
+      "control": "quarterly arrears / period-end",
+      "expected": "3437.50",
+      "observed": "3750.00",
+      "variance_observed_minus_expected": "312.50",
+      "unit": "USD",
+      "status": "EXCEPTION",
+      "operational_action": "Validate effective-dated signed fee agreement, billable assets and billing period; review fee setup and reconcile deductions before approved credit/rebill."
+    },
+    {
+      "control_id": "FEE-02",
+      "domain": "Advisory billing",
+      "account": "DEMO-202",
+      "control": "monthly advance / period-start",
+      "expected": "1145.83",
+      "observed": "1145.83",
+      "variance_observed_minus_expected": "0.00",
+      "unit": "USD",
+      "status": "PASS",
+      "operational_action": "Validate effective-dated signed fee agreement, billable assets and billing period; review fee setup and reconcile deductions before approved credit/rebill."
+    },
+    {
+      "control_id": "FEE-03",
+      "domain": "Advisory billing",
+      "account": "DEMO-203",
+      "control": "quarterly advance / period-start",
+      "expected": "2500.00",
+      "observed": "2968.75",
+      "variance_observed_minus_expected": "468.75",
+      "unit": "USD",
+      "status": "EXCEPTION",
+      "operational_action": "Validate effective-dated signed fee agreement, billable assets and billing period; review fee setup and reconcile deductions before approved credit/rebill."
+    },
+    {
+      "control_id": "FEE-04",
+      "domain": "Advisory billing",
+      "account": "DEMO-204",
+      "control": "monthly arrears / period-end",
+      "expected": "666.67",
+      "observed": "666.67",
+      "variance_observed_minus_expected": "0.00",
+      "unit": "USD",
+      "status": "PASS",
+      "operational_action": "Validate effective-dated signed fee agreement, billable assets and billing period; review fee setup and reconcile deductions before approved credit/rebill."
+    },
+    {
+      "control_id": "PERF-01",
+      "domain": "Performance QA",
+      "account": "DEMO-301",
+      "control": "Cash-flow-adjusted linked return",
+      "expected": "302.00",
+      "observed": "1312.00",
+      "variance_observed_minus_expected": "1010.00",
+      "unit": "bp",
+      "status": "EXCEPTION",
+      "operational_action": "Trace contribution date and prior/post-flow valuations; correct cash-flow classification and independently rerun returns."
+    },
+    {
+      "control_id": "PERF-02",
+      "domain": "Performance QA",
+      "account": "DEMO-302",
+      "control": "Sleeve market values sum to account",
+      "expected": "1026160",
+      "observed": "1026160",
+      "variance_observed_minus_expected": "0",
+      "unit": "USD",
+      "status": "PASS",
+      "operational_action": "Reconcile sleeve positions and cash to account total; avoid double-counting internal transfers."
+    },
+    {
+      "control_id": "PERF-03",
+      "domain": "Performance QA",
+      "account": "DEMO-302",
+      "control": "Account-level external flow for sleeve transfer",
+      "expected": "0",
+      "observed": "50000",
+      "variance_observed_minus_expected": "50000",
+      "unit": "USD",
+      "status": "EXCEPTION",
+      "operational_action": "Treat transfers across sleeves as sleeve-level flows, not external capital into the consolidated account; rerun affected return periods."
+    },
+    {
+      "control_id": "PERF-04",
+      "domain": "Performance QA",
+      "account": "DEMO-303",
+      "control": "Missing current security price",
+      "expected": "Valid as-of price",
+      "observed": "Missing",
+      "variance_observed_minus_expected": "",
+      "unit": "price",
+      "status": "BLOCKED",
+      "operational_action": "Block return approval; investigate price source/identifier/corporate action; validate an authorized price and recompute. Prior price is not a substitute."
+    },
+    {
+      "control_id": "DATA-01",
+      "domain": "Data quality",
+      "account": "BATCH-DEMO",
+      "control": "Incoming row count control",
+      "expected": "4",
+      "observed": "4",
+      "variance_observed_minus_expected": "0",
+      "unit": "rows",
+      "status": "PASS",
+      "operational_action": "Confirm source delivery and manifest; a passing row count alone does not establish completeness."
+    },
+    {
+      "control_id": "DATA-02",
+      "domain": "Data quality",
+      "account": "DEMO-402",
+      "control": "Duplicate event identifiers",
+      "expected": "0",
+      "observed": "1",
+      "variance_observed_minus_expected": "1",
+      "unit": "rows",
+      "status": "EXCEPTION",
+      "operational_action": "Quarantine duplicate group; compare source metadata and replay lineage before deduplicating."
+    },
+    {
+      "control_id": "DATA-03",
+      "domain": "Data quality",
+      "account": "DEMO-402",
+      "control": "Distinct transactions with invalid mapping",
+      "expected": "0",
+      "observed": "1",
+      "variance_observed_minus_expected": "1",
+      "unit": "events",
+      "status": "EXCEPTION",
+      "operational_action": "Assess account impact, verify effective-dated mapping, stage remediation with approval and preserve an audit record."
+    },
+    {
+      "control_id": "DATA-04",
+      "domain": "Data quality",
+      "account": "DEMO-403",
+      "control": "Unpriced feed events requiring review",
+      "expected": "0",
+      "observed": "1",
+      "variance_observed_minus_expected": "1",
+      "unit": "rows",
+      "status": "EXCEPTION",
+      "operational_action": "Validate source system pricing requirements and missing reference data; quarantine affected events until approved."
+    }
+  ],
+  "resolved": [
+    "EV-001",
+    "EV-002",
+    "EV-004",
+    "EV-012",
+    "EV-014"
+  ],
+  "notice_rows": 15
+}

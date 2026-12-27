@@ -1,0 +1,538 @@
+{
+  "as_of": "2026-08-14",
+  "projection_end": "2026-09-15",
+  "currency": "USD",
+  "security_master": [
+    {
+      "security": "SEC-T01",
+      "description": "Synthetic Treasury 2028",
+      "asset_class": "Treasury",
+      "rate": "0.0400",
+      "frequency": 2,
+      "pay_date": "2026-08-17",
+      "price": "100.20",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-C01",
+      "description": "Synthetic corporate bond 2031",
+      "asset_class": "Corporate bond",
+      "rate": "0.0600",
+      "frequency": 2,
+      "pay_date": "2026-08-18",
+      "price": "98.50",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-M01",
+      "description": "Synthetic agency MBS pool",
+      "asset_class": "Agency MBS",
+      "rate": "0.0480",
+      "frequency": 12,
+      "begin_factor": "0.970000",
+      "end_factor": "0.965000",
+      "pay_date": "2026-08-20",
+      "price": "101.25",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-D01",
+      "description": "Synthetic equity distribution",
+      "asset_class": "Equity",
+      "dividend": "0.40",
+      "pay_date": "2026-08-19",
+      "price": "42.00",
+      "price_basis": 1
+    },
+    {
+      "security": "SEC-R01",
+      "description": "Synthetic Treasury maturity",
+      "asset_class": "Treasury",
+      "rate": "0.0320",
+      "frequency": 2,
+      "pay_date": "2026-08-21",
+      "maturity_date": "2026-08-21",
+      "price": "100.00",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-E01",
+      "description": "Synthetic equity distribution B",
+      "asset_class": "Equity",
+      "dividend": "0.80",
+      "pay_date": "2026-08-18",
+      "price": "55.00",
+      "price_basis": 1
+    },
+    {
+      "security": "SEC-B02",
+      "description": "Synthetic agency note",
+      "asset_class": "Agency bond",
+      "rate": "0.0500",
+      "frequency": 2,
+      "pay_date": "2026-08-20",
+      "price": "99.75",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-B03",
+      "description": "Synthetic September bond",
+      "asset_class": "Corporate bond",
+      "rate": "0.0520",
+      "frequency": 2,
+      "pay_date": "2026-09-02",
+      "price": "102.00",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-X01",
+      "description": "Synthetic corporate note with alias",
+      "asset_class": "Corporate bond",
+      "rate": "0.0440",
+      "frequency": 2,
+      "pay_date": "2026-08-19",
+      "price": "100.00",
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-P01",
+      "description": "Synthetic municipal note",
+      "asset_class": "Municipal bond",
+      "rate": "0.0360",
+      "frequency": 2,
+      "pay_date": "2026-08-18",
+      "price": null,
+      "price_basis": 100
+    },
+    {
+      "security": "SEC-L01",
+      "description": "Synthetic rescheduled bond",
+      "asset_class": "Corporate bond",
+      "rate": "0.0400",
+      "frequency": 2,
+      "pay_date": "2026-08-20",
+      "price": "101.00",
+      "price_basis": 100
+    }
+  ],
+  "aliases": {
+    "EXT-T": "SEC-T01",
+    "EXT-C": "SEC-C01",
+    "EXT-M": "SEC-M01",
+    "EXT-D": "SEC-D01",
+    "EXT-R": "SEC-R01",
+    "EXT-E": "SEC-E01",
+    "EXT-B": "SEC-B02",
+    "EXT-SEP": "SEC-B03",
+    "EXT-P": "SEC-P01",
+    "EXT-L": "SEC-L01"
+  },
+  "reference_notices": [
+    {
+      "notice": "NOTICE-001",
+      "security": "SEC-T01",
+      "field": "rate",
+      "value": "0.0450",
+      "effective_date": "2026-08-13",
+      "source": "Synthetic issuer coupon correction"
+    },
+    {
+      "notice": "NOTICE-002",
+      "security": "SEC-M01",
+      "field": "end_factor",
+      "value": "0.960000",
+      "effective_date": "2026-08-13",
+      "source": "Synthetic agency monthly factor notice"
+    },
+    {
+      "notice": "NOTICE-003",
+      "security": "SEC-X01",
+      "field": "alias",
+      "value": "EXT-X",
+      "effective_date": "2026-08-14",
+      "source": "Synthetic custodian cross-reference plus issuer identifier"
+    },
+    {
+      "notice": "NOTICE-004",
+      "security": "SEC-D01",
+      "field": "dividend",
+      "value": "0.45",
+      "effective_date": "2026-08-14",
+      "source": "Synthetic issuer distribution notice"
+    },
+    {
+      "notice": "NOTICE-005",
+      "security": "SEC-L01",
+      "field": "pay_date",
+      "value": "2026-08-24",
+      "effective_date": "2026-08-14",
+      "source": "Synthetic revised payment calendar"
+    }
+  ],
+  "change_requests": [
+    {
+      "request": "CR-001",
+      "notice": "NOTICE-001",
+      "security": "SEC-T01",
+      "field": "rate",
+      "before": "0.0400",
+      "after": "0.0450",
+      "approved": true,
+      "reviewer": "Demo reviewer A"
+    },
+    {
+      "request": "CR-002",
+      "notice": "NOTICE-002",
+      "security": "SEC-M01",
+      "field": "end_factor",
+      "before": "0.965000",
+      "after": "0.960000",
+      "approved": true,
+      "reviewer": "Demo reviewer A"
+    },
+    {
+      "request": "CR-003",
+      "notice": "NOTICE-003",
+      "security": "SEC-X01",
+      "field": "alias",
+      "before": null,
+      "after": "EXT-X",
+      "approved": true,
+      "reviewer": "Demo reviewer B"
+    },
+    {
+      "request": "CR-004",
+      "notice": "NOTICE-004",
+      "security": "SEC-D01",
+      "field": "dividend",
+      "before": "0.40",
+      "after": "0.45",
+      "approved": false,
+      "reviewer": null
+    },
+    {
+      "request": "CR-005",
+      "notice": "NOTICE-005",
+      "security": "SEC-L01",
+      "field": "pay_date",
+      "before": "2026-08-20",
+      "after": "2026-08-24",
+      "approved": true,
+      "reviewer": "Demo reviewer B"
+    }
+  ],
+  "entitlements": [
+    {
+      "event": "EV-001",
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "kind": "Coupon",
+      "units": "1000000"
+    },
+    {
+      "event": "EV-002",
+      "account": "PORT-102",
+      "security": "SEC-T01",
+      "kind": "Coupon",
+      "units": "250000"
+    },
+    {
+      "event": "EV-003",
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "kind": "Coupon",
+      "units": "500000"
+    },
+    {
+      "event": "EV-004",
+      "account": "PORT-101",
+      "security": "SEC-M01",
+      "kind": "Principal paydown",
+      "units": "1000000"
+    },
+    {
+      "event": "EV-005",
+      "account": "PORT-101",
+      "security": "SEC-M01",
+      "kind": "MBS interest",
+      "units": "1000000"
+    },
+    {
+      "event": "EV-006",
+      "account": "PORT-104",
+      "security": "SEC-D01",
+      "kind": "Dividend",
+      "units": "10000"
+    },
+    {
+      "event": "EV-007",
+      "account": "PORT-105",
+      "security": "SEC-R01",
+      "kind": "Maturity principal",
+      "units": "500000"
+    },
+    {
+      "event": "EV-008",
+      "account": "PORT-105",
+      "security": "SEC-R01",
+      "kind": "Coupon",
+      "units": "500000"
+    },
+    {
+      "event": "EV-009",
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "kind": "Dividend",
+      "units": "2000"
+    },
+    {
+      "event": "EV-010",
+      "account": "PORT-107",
+      "security": "SEC-B02",
+      "kind": "Coupon",
+      "units": "200000"
+    },
+    {
+      "event": "EV-011",
+      "account": "PORT-108",
+      "security": "SEC-B03",
+      "kind": "Coupon",
+      "units": "300000"
+    },
+    {
+      "event": "EV-012",
+      "account": "PORT-109",
+      "security": "SEC-X01",
+      "kind": "Coupon",
+      "units": "150000"
+    },
+    {
+      "event": "EV-013",
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "kind": "Coupon",
+      "units": "100000"
+    },
+    {
+      "event": "EV-014",
+      "account": "PORT-111",
+      "security": "SEC-L01",
+      "kind": "Coupon",
+      "units": "400000"
+    }
+  ],
+  "transaction_codes": {
+    "INT": "Coupon",
+    "P&I-PRIN": "Principal paydown",
+    "P&I-INT": "MBS interest",
+    "DIV": "Dividend",
+    "MAT": "Maturity principal"
+  },
+  "custodian_feed": [
+    {
+      "event": "EV-001",
+      "account": "PORT-101",
+      "external_id": "EXT-T",
+      "code": "INT",
+      "pay_date": "2026-08-17",
+      "amount": "22500"
+    },
+    {
+      "event": "EV-002",
+      "account": "PORT-102",
+      "external_id": "EXT-T",
+      "code": "INT",
+      "pay_date": "2026-08-17",
+      "amount": "5625"
+    },
+    {
+      "event": "EV-003",
+      "account": "PORT-103",
+      "external_id": "EXT-C",
+      "code": "INT",
+      "pay_date": "2026-08-18",
+      "amount": "14900"
+    },
+    {
+      "event": "EV-004",
+      "account": "PORT-101",
+      "external_id": "EXT-M",
+      "code": "P&I-PRIN",
+      "pay_date": "2026-08-20",
+      "amount": "10000"
+    },
+    {
+      "event": "EV-005",
+      "account": "PORT-101",
+      "external_id": "EXT-M",
+      "code": "P&I-INT",
+      "pay_date": "2026-08-20",
+      "amount": "3880"
+    },
+    {
+      "event": "EV-006",
+      "account": "PORT-104",
+      "external_id": "EXT-D",
+      "code": "DIV",
+      "pay_date": "2026-08-19",
+      "amount": "4500"
+    },
+    {
+      "event": "EV-007",
+      "account": "PORT-105",
+      "external_id": "EXT-R",
+      "code": "MAT",
+      "pay_date": "2026-08-21",
+      "amount": "500000"
+    },
+    {
+      "event": "EV-008",
+      "account": "PORT-105",
+      "external_id": "EXT-R",
+      "code": "INT",
+      "pay_date": "2026-08-21",
+      "amount": "8000"
+    },
+    {
+      "event": "EV-009",
+      "account": "PORT-106",
+      "external_id": "EXT-E",
+      "code": "UNKNOWN",
+      "pay_date": "2026-08-18",
+      "amount": "1600"
+    },
+    {
+      "event": "EV-010",
+      "account": "PORT-107",
+      "external_id": "EXT-B",
+      "code": "INT",
+      "pay_date": "2026-08-20",
+      "amount": "5000"
+    },
+    {
+      "event": "EV-010",
+      "account": "PORT-107",
+      "external_id": "EXT-B",
+      "code": "INT",
+      "pay_date": "2026-08-20",
+      "amount": "5000"
+    },
+    {
+      "event": "EV-012",
+      "account": "PORT-109",
+      "external_id": "EXT-X",
+      "code": "INT",
+      "pay_date": "2026-08-19",
+      "amount": "3300"
+    },
+    {
+      "event": "EV-013",
+      "account": "PORT-110",
+      "external_id": "EXT-P",
+      "code": "INT",
+      "pay_date": "2026-08-18",
+      "amount": "1800"
+    },
+    {
+      "event": "EV-014",
+      "account": "PORT-111",
+      "external_id": "EXT-L",
+      "code": "INT",
+      "pay_date": "2026-08-24",
+      "amount": "8000"
+    },
+    {
+      "event": "EV-999",
+      "account": "PORT-112",
+      "external_id": "EXT-E",
+      "code": "DIV",
+      "pay_date": "2026-08-18",
+      "amount": "120"
+    }
+  ],
+  "daily_balances": [
+    {
+      "account": "PORT-101",
+      "security": "SEC-T01",
+      "opening_cash": "10000",
+      "cash_activity": "500",
+      "custodian_close_cash": "10500",
+      "opening_units": "1000000",
+      "unit_activity": "0",
+      "custodian_close_units": "1000000",
+      "custodian_market_value": "1002000"
+    },
+    {
+      "account": "PORT-103",
+      "security": "SEC-C01",
+      "opening_cash": "20000",
+      "cash_activity": "-3000",
+      "custodian_close_cash": "16900",
+      "opening_units": "500000",
+      "unit_activity": "0",
+      "custodian_close_units": "500000",
+      "custodian_market_value": "492500"
+    },
+    {
+      "account": "PORT-106",
+      "security": "SEC-E01",
+      "opening_cash": "10000",
+      "cash_activity": "-5500",
+      "custodian_close_cash": "4500",
+      "opening_units": "1900",
+      "unit_activity": "100",
+      "custodian_close_units": "1990",
+      "custodian_market_value": "109450"
+    },
+    {
+      "account": "PORT-110",
+      "security": "SEC-P01",
+      "opening_cash": "5000",
+      "cash_activity": "0",
+      "custodian_close_cash": "5000",
+      "opening_units": "100000",
+      "unit_activity": "0",
+      "custodian_close_units": "100000",
+      "custodian_market_value": null
+    }
+  ],
+  "onboarding_rows": [
+    {
+      "legacy_account": "MIG-01",
+      "external_id": "EXT-T",
+      "units": "10000",
+      "legacy_market_value": "10020"
+    },
+    {
+      "legacy_account": "MIG-02",
+      "external_id": "EXT-E",
+      "units": "100",
+      "legacy_market_value": "5500"
+    },
+    {
+      "legacy_account": "MIG-03",
+      "external_id": "EXT-UNMAPPED",
+      "units": "50",
+      "legacy_market_value": "2000"
+    },
+    {
+      "legacy_account": "MIG-04",
+      "external_id": "EXT-C",
+      "units": "10000",
+      "legacy_market_value": "9800"
+    },
+    {
+      "legacy_account": "MIG-05",
+      "external_id": "EXT-X",
+      "units": "15000",
+      "legacy_market_value": "15000"
+    }
+  ],
+  "manifest": {
+    "batch_id": "DEMO-20260814-01",
+    "expected_notice_rows": 15,
+    "source": "Simulated custodian entitlement notice feed",
+    "expected_as_of": "2026-08-14",
+    "expected_notice_sha256": "dc009d2e044baf80decda931b37407f340bb8103e0e059202b222e55ff01edee"
+  }
+}

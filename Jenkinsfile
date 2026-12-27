@@ -40,10 +40,29 @@ pipeline {
                 '''
             }
         }
+        stage('Run integrated portfolio controls') {
+            steps {
+                sh '''
+                    mkdir -p artifacts
+                    result=0
+                    python3 control-center/run_center.py > artifacts/portfolio-validation.txt 2>&1 || result=$?
+                    cat artifacts/portfolio-validation.txt
+                    if [ "$result" -eq 0 ]; then
+                        python3 control-center/validate_reporting.py > artifacts/reporting-validation.txt 2>&1 || result=$?
+                        cat artifacts/reporting-validation.txt
+                    fi
+                    if [ "$result" -eq 0 ]; then
+                        python3 control-center/build_dashboard.py > artifacts/dashboard-validation.txt 2>&1 || result=$?
+                        cat artifacts/dashboard-validation.txt
+                    fi
+                    exit "$result"
+                '''
+            }
+        }
     }
     post {
         always {
-            archiveArtifacts artifacts: 'artifacts/*-validation.txt', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'artifacts/*-validation.txt,control-center/results/*.csv,docs/control-center.html', allowEmptyArchive: true
         }
     }
 }

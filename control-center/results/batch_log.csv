@@ -1,0 +1,8 @@
+stage,outcome,detail
+01 Intake,PASS,15/15 source rows; manifest count and checksum verified; simulated transient retrieval recovered in two attempts; SHA-256 dc009d2e044baf80…
+02 Pre-balance,REVIEW,15 union events; preserve missing and duplicate notices.
+03 Reference maintenance,PASS,4 approved and independently evidenced simulated updates; one pending held.
+04 Reprojection,REVIEW,5 events now match; unresolved exceptions retained.
+05 Position / cash / valuation,REVIEW,"12 checks; missing price blocks valuation, not coupon entitlement."
+06 Performance / onboarding,REVIEW,Four return periods and five migration rows; discrepancies retained.
+07 Regression / replay,PASS,All expected fault outcomes verified; second correction pass makes no additional updates.

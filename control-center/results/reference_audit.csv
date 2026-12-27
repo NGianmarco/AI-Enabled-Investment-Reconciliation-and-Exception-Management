@@ -1,0 +1,5 @@
+request,security,field,before,after,effective_date,evidence,source,reviewer,impacted_accounts,disposition
+CR-001,SEC-T01,rate,0.0400,0.0450,2026-08-13,NOTICE-001,Synthetic issuer coupon correction,Demo reviewer A,2,APPROVED / SIMULATED
+CR-002,SEC-M01,end_factor,0.965000,0.960000,2026-08-13,NOTICE-002,Synthetic agency monthly factor notice,Demo reviewer A,1,APPROVED / SIMULATED
+CR-003,SEC-X01,alias,,EXT-X,2026-08-14,NOTICE-003,Synthetic custodian cross-reference plus issuer identifier,Demo reviewer B,1,APPROVED / SIMULATED
+CR-005,SEC-L01,pay_date,2026-08-20,2026-08-24,2026-08-14,NOTICE-005,Synthetic revised payment calendar,Demo reviewer B,1,APPROVED / SIMULATED

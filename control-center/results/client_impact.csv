@@ -1,0 +1,10 @@
+security,affected_accounts,affected_events,resolved_events
+SEC-B02,1,1,0
+SEC-B03,1,1,0
+SEC-C01,1,1,0
+SEC-D01,1,1,0
+SEC-E01,2,2,0
+SEC-L01,1,1,1
+SEC-M01,1,1,1
+SEC-T01,2,2,2
+SEC-X01,1,1,1

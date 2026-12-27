@@ -1,0 +1,14 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('docs/control-center.html','utf8');
+const scripts=Array.from(html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)).map(x=>x[1]);
+assert.equal(scripts.length,2);
+const els={};const make=(id)=>({id,innerHTML:'',textContent:'',value:({'stageFilter':'after','statusFilter':'','search':''}[id]??''),classList:{contains:()=>true,toggle:()=>{}},addEventListener(){},setAttribute(){},scrollIntoView(){}});
+for(const m of html.matchAll(/ id="([^"]+)"/g))els[m[1]]=make(m[1]);els.dataset.textContent=scripts[0];
+const doc={getElementById(id){return els[id]||(els[id]=make(id));},querySelectorAll(){return [];}};
+const ctx=vm.createContext({document:doc,location:{hash:''},window:{scrollTo(){},addEventListener(){}},Intl,console,Blob,URL,setTimeout,navigator:{}});
+vm.runInContext(scripts[1],ctx); 
+assert(els.overviewKpis.innerHTML.includes('9/15'));assert(els.eventTable.innerHTML.includes('EV-010'));assert(els.performanceTable.innerHTML.includes('50.0000'));
+els.statusFilter.value='BLOCKED';vm.runInContext('renderEvents()',ctx);assert.equal(els.visibleCount.textContent,'2 / 15 events');els.search.value='EV-010';vm.runInContext('renderEvents()',ctx);assert.equal(els.visibleCount.textContent,'1 / 15 events');assert(els.investigation.innerHTML.includes('Duplicate custodian notice'));
+els.stageFilter.value='before';els.statusFilter.value='';els.search.value='EV-001';vm.runInContext('renderEvents()',ctx);assert(els.eventTable.innerHTML.includes('$20,000.00'));assert(els.investigation.innerHTML.includes('$22,500.00'));
+assert(els.auditTable.innerHTML.includes('NOTICE-001'));assert(els.batchTable.innerHTML.includes('Regression / replay'));assert(els.feeTable.innerHTML.includes('Quarterly')||els.feeTable.innerHTML.includes('quarterly'));
+console.log('PASS | HTML JavaScript initialization, all eight populated view tables, event filters, stage toggle, selected-event evidence. DOM stub; not browser render.');

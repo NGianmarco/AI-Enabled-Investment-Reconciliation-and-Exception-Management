@@ -1,0 +1,6 @@
+request,notice,security,field,before,after,approved,reviewer,disposition
+CR-001,NOTICE-001,SEC-T01,rate,0.0400,0.0450,True,Demo reviewer A,Applied in simulation
+CR-002,NOTICE-002,SEC-M01,end_factor,0.965000,0.960000,True,Demo reviewer A,Applied in simulation
+CR-003,NOTICE-003,SEC-X01,alias,,EXT-X,True,Demo reviewer B,Applied in simulation
+CR-004,NOTICE-004,SEC-D01,dividend,0.40,0.45,False,,Held — pending approval
+CR-005,NOTICE-005,SEC-L01,pay_date,2026-08-20,2026-08-24,True,Demo reviewer B,Applied in simulation

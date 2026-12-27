@@ -1,12 +1,46 @@
-# Investment Reconciliation & Exception Management
+# Investment Operations Control Center
 
-**An AI-enabled investment operations case study | Gianmarco Napolitano**
+**An AI-enabled investment operations, portfolio accounting & reconciliation portfolio | Gianmarco Napolitano**
 
-A transaction-level reconciliation and exception-management framework designed from an investment operations perspective: compare independent custodial and internal accounting populations, isolate actionable discrepancies, prioritize investigations, and give management a clear view of control quality.
+An integrated investment operations portfolio demonstrating business-domain expertise, event processing, and the ability to translate investment accounting rules into repeatable data controls, SQL investigations, reference-data maintenance and professional reporting.
 
 The project is grounded in hands-on investment operations: processing investment events, reconciling custodial activity, validating security reference data, investigating accounting discrepancies, and translating those responsibilities into repeatable technical controls.
 
+[**Open the portfolio operations center**](docs/control-center.html) · [Control center casebook and reproducible evidence](control-center/README.md) · [Professional experience and interview walkthrough](control-center/professional-experience.md)
+
+![Investment operations executive control summary](docs/assets/control-center-overview.png)
+
+## Portfolio operations control center
+
+The integrated center includes eight connected views spanning the investment operations lifecycle. Each calculation and control is reproducible with synthetic inputs, evidence and retained results.
+
+| Control domain | Implemented evidence |
+| --- | --- |
+| **Income pre-balancing** | $86,505 projected coupon, MBS interest and dividends; $510,000 principal, compared to independent custodian notices |
+| **Security master & mapping** | Effective-dated coupon, MBS factor, identifier and payment-calendar corrections; approval, before/after audit and client impact |
+| **Daily portfolio balancing** | Closing cash, positions and market values; missing-price approval gate |
+| **Accounting & fees** | Coupon accrual, amortization/accretion, paydowns, maturity, tiered fees, advance/arrears |
+| **Performance QA** | Independently linked daily, MTD, YTD and inception-to-date returns; sleeve-level flow check in companion lab |
+| **Client data onboarding** | Legacy identifier mapping, target valuation checks and unresolved-record quarantine |
+| **Investigation & SQL reporting** | Searchable workbench, exportable evidence, AI-ready investigation prompt and eight executed read-only report queries |
+| **Batch & control assurance** | Count/as-of/checksum checks, simulated safe retry, approval-gated correction and repeatable validation |
+
+In the pre-balancing simulation, four approved reference-data updates resolved five of the original discrepancies. Nine of fifteen event keys now match; six remain exceptions or blocked, rather than being forced to reconcile. Source fixtures are preserved and replay produces no additional corrections.
+
+**[Explore the control center](docs/control-center.html)** · [Download/inspect the reproducible controls](control-center/README.md) · [SQL reporting pack](control-center/reporting_queries.sql)
+
+> The standalone HTML dashboards are self-contained. Open the file on GitHub, download the raw HTML and open it in a browser. The repository is prepared for GitHub Pages, but a live hosted deployment is not configured.
+
+All controls use synthetic data. The original reconciliation workflow and its 1,010-row population are separate from the new integrated demonstration.
+
+## Original reconciliation workflow
+
+<details>
+<summary><strong>Original transaction reconciliation dashboard preview</strong></summary>
+
 ![Investment reconciliation control overview](docs/assets/control-summary.png)
+
+</details>
 
 ## Executive summary
 
@@ -24,7 +58,12 @@ The project is grounded in hands-on investment operations: processing investment
 
 **The analyst’s role goes beyond building reports.** This companion lab connects event entitlement, accounting calculations, posting and reconciliation to preventive controls, independent validation and controlled remediation. Each case explains what to investigate, how to process the event, and how to verify the result.
 
+<details>
+<summary><strong>Accounting control lab visual summary</strong></summary>
+
 ![Portfolio accounting and operational control cases](docs/assets/accounting-control-lab.png)
+
+</details>
 
 | Business knowledge | Demonstrated control |
 | --- | --- |
@@ -110,12 +149,14 @@ The cash numbers above are **gross absolute differences in each native currency*
 
 ## 04 · Batch monitoring & operational support
 
-The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQL validation could become a repeatable batch control: retrieve a versioned snapshot, run both snapshot and accounting/remediation validations, preserve the logs, and fail the job if a regression check fails. The same validation runs locally without Jenkins. This is a reference configuration, not a deployed Jenkins instance or an automated remediation tool.
+The [Jenkins pipeline template](Jenkinsfile) demonstrates how the independent SQL validation could become a repeatable batch control: retrieve a versioned snapshot, run snapshot, accounting/remediation and the integrated portfolio and reporting validations, preserve the logs, and fail the job if a regression check fails. The same validation runs locally without Jenkins. This is a reference configuration, not a deployed Jenkins instance or an automated remediation tool.
 
 ## 05 · Project files
 
 | Artifact | Purpose |
 | --- | --- |
+| [Portfolio control center](docs/control-center.html) | Interactive, eight-view investment data operations and accounting workbench |
+| [Portfolio control center source](control-center/README.md) | Synthetic fixtures, tested controls, before/after records, and SQL reporting pack |
 | [Internal books](internal_books.csv) / [Custodian records](custodian_records.csv) | Original synthetic source populations |
 | [Reconciliation results](data/reconciliation_results.csv) | Normalized snapshot extract: comparison attributes and reason |
 | [Exception queue](data/exception_queue.csv) | Operational snapshot extract: recorded severity, owner, status and aging |
